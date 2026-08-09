@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineSearch</title>
+    <style>
+        /* SearX Inspirálta Minimalista Design */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --link-color: #1a0dab;
+            --url-color: #006621;
+            --input-border: #dfe1e5;
+            --shadow: 0 1px 6px rgba(32,33,36,0.28);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Logo stílus */
+        .header {
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: #333;
+            letter-spacing: -2px;
+        }
+
+        .header h1 span {
+            color: #4285f4; /* Egy kis kék szín a "Mine"-nak */
+        }
+
+        /* Keresősáv */
+        .search-box-wrapper {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 14px 25px;
+            font-size: 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 24px;
+            outline: none;
+            box-sizing: border-box;
+            transition: box-shadow 0.2s;
+        }
+
+        #search-input:focus {
+            box-shadow: var(--shadow);
+        }
+
+        /* Találatok listája */
+        #results {
+            margin-top: 20px;
+        }
+
+        .result-item {
+            margin-bottom: 30px;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item a {
+            text-decoration: none;
+            display: block;
+        }
+
+        .result-item .title {
+            color: var(--link-color);
+            font-size: 19px;
+            margin-bottom: 3px;
+        }
+
+        .result-item .title:hover {
+            text-decoration: underline;
+        }
+
+        .result-item .url {
+            color: var(--url-color);
+            font-size: 14px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-item .desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4d5156;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #70757a;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1><span>Mine</span>Search</h1>
+    </div>
+
+    <div class="search-box-wrapper">
+        <input type="text" id="search-input" placeholder="Keress a tartalmak között..." autocomplete="off">
+    </div>
+
+    <div id="results">
+        <!-- Itt jelennek meg a találatok -->
+    </div>
+</div>
+
+<script>
+    let database = [];
+
+    // JSON betöltése külső fájlból
+    async function loadDatabase() {
+        try {
+            const response = await fetch('data.json');
+            database = await response.json();
+            console.log("Adatbázis betöltve.");
+        } catch (error) {
+            console.error("Hiba a JSON betöltésekor:", error);
+            document.getElementById('results').innerHTML = '<p class="no-results">Hiba történt az adatok betöltésekor.</p>';
+        }
+    }
+
+    const searchInput = document.getElementById('search-input');
+    const resultsDiv = document.getElementById('results');
+
+    function performSearch(query) {
+        resultsDiv.innerHTML = '';
+        const term = query.toLowerCase().trim();
+
+        if (term.length < 1) return;
+
+        const filtered = database.filter(item => {
+            return (
+                item.title.toLowerCase().includes(term) ||
+                item.description.toLowerCase().includes(term) ||
+                (item.tags && item.tags.some(tag => tag.toLowerCase().includes(term)))
+            );
+        });
+
+        if (filtered.length > 0) {
+            filtered.forEach(item => {
+                const itemHtml = `
+                    <div class="result-item">
+                        <a href="${item.url}" target="_blank">
+                            <div class="url">${item.url}</div>
+                            <div class="title">${item.title}</div>
+                        </a>
+                        <div class="desc">${item.description}</div>
+                    </div>
+                `;
+                resultsDiv.insertAdjacentHTML('beforeend', itemHtml);
+            });
+        } else {
+            resultsDiv.innerHTML = '<p class="no-results">Nincs találat erre a kifejezésre.</p>';
+        }
+    }
+
+    // Eseményfigyelő a gépeléshez
+    searchInput.addEventListener('input', (e) => {
+        performSearch(e.target.value);
+    });
+
+    // Indításkor betöltjük az adatokat
+    loadDatabase();
+</script>
+
+</body>
+</html>

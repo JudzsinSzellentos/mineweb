@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecity - Digitális Város</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (Metro stílushoz illik) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* Win10 Metro / Fluent beütésű, de gyengéd stílus */
+        body {
+            /* Segoe UI a hivatalos Windows betűtípus */
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f4f7f6; /* Nagyon halvány, nyugtató szürkés-zöldes-kék */
+            color: #333;
+        }
+
+        /* Navigáció Metro stílusban: letisztult, szögletes */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+            color: #5c80a1 !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #5a7387 !important;
+            transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: #2b4c68 !important;
+            background-color: #f0f4f8;
+            border-bottom: 2px solid #5c80a1;
+        }
+
+        /* Hero szekció - pragmatikus és letisztult */
+        .hero-section {
+            background: linear-gradient(120deg, #dce8ec 0%, #eef2f3 100%);
+            border-radius: 0; /* Szándékosan szögletes a Metro nyelv miatt */
+            border-left: 5px solid #5c80a1;
+        }
+
+        .hero-title {
+            font-weight: 300;
+            color: #2c3e50;
+        }
+
+        /* Metro Csempék (Tiles) */
+        .metro-tile {
+            height: 100%;
+            min-height: 220px; /* Garantálja, hogy mindig legyen elég hely az ikonnak és a szövegnek */
+            padding: 1.5rem;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* <-- EZ A KULCS: Ikont a tetejére, szöveget az aljára tolja */
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Win10 szerű "kattintás/hover" effekt */
+        .metro-tile:hover {
+            transform: scale(0.98);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .metro-tile .bi {
+            font-size: 2.5rem;
+            opacity: 0.8;
+            align-self: flex-start; /* Balra igazítja az ikont */
+            margin-bottom: 1rem; /* Kötelező védőtávolság az ikon és a szöveg között */
+        }
+
+        .metro-tile h3 {
+            font-weight: 400;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metro-tile p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Gyengéd, pasztelles csempe színek (Soft Metro) */
+        .tile-blue { background-color: #799bbb; }
+        .tile-teal { background-color: #6c9a96; }
+        .tile-purple { background-color: #9287a3; }
+        .tile-orange { background-color: #c08e7b; }
+        .tile-green { background-color: #849f71; }
+        .tile-dark { background-color: #5c6b73; }
+
+        /* Kép helyőrző */
+        .city-placeholder-img {
+            background-color: #c9d6df;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5a7387;
+            font-weight: 300;
+            font-size: 1.2rem;
+            border: 1px solid #bccad6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigáció (Bootstrap Navbar) -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3">
+        <div class="container">
+            <a class="navbar-brand" href="#">MINECITY</a>
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item"><a class="nav-link px-3" href="lexikon/index.html">Lexikon</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/MineSearch/">MineSearch</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#bank">Bank</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="ugyintezes.html">Ügyintézés</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/mkk/index.html">MKK</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="/modpack/index.html">Modpack</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <!-- Hero Szekció -->
+        <section class="hero-section p-5 mb-5 shadow-sm">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h1 class="hero-title display-5 mb-3">Üdvözöljük Minecity-ben!</h1>
+                    <p class="lead text-muted">A digitális jövő városa. Pragmatikus megoldások, kényelmes élet, minden egy helyen, azonnal elérhetően.</p>
+                    <a href="#szolgaltatasok" class="btn btn-outline-secondary rounded-0 mt-3 px-4">Szolgáltatások felfedezése</a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="city-placeholder-img shadow-sm">
+                        <div class="text-center">
+                            <i class="bi bi-buildings" style="font-size: 3rem;"></i><br>
+                            Digitális Panoráma
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Szolgáltatások (Metro Csempe Grid) -->
+        <!-- Aszimmetrikus elrendezés: col-md-8 (széles), col-md-4 (négyzetes) -->
+        <section id="szolgaltatasok">
+            <h2 class="font-weight-light mb-4 text-secondary">Start / Szolgáltatások</h2>
+            <div class="row g-3">
+
+                <!-- Széles csempe -->
+                <div class="col-12 col-md-8">
+                    <div class="metro-tile tile-blue shadow-sm">
+                        <i class="bi bi-map"></i>
+                        <div>
+                            <h3>Interaktív Térkép</h3>
+                            <p>Fedezze fel városunk minden zugát részletes, valós idejű térképünkkel. GPS navigáció, helyszínek és útvonaltervezés a digitális térben.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Négyzetes csempe -->
+                <div class="col-12 col-md-4">
+                    <div class="metro-tile tile-teal shadow-sm">
+                        <i class="bi bi-phone"></i>
+                        <div>
+                            <h3>Mobil App</h3>
+                            <p>Töltse le hivatalos mobilappunkat, és intézze ügyeit útközben is.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Négyzetes csempe -->
+                <div class="col-12 col-md-4" id="bank">
+                    <div class="metro-tile tile-purple shadow-sm">
+                        <i class="bi bi-bank"></i>
+                        <div>
+                            <h3>Digitális Bank</h3>
+                            <p>Számlák kezelése és átutalások. (Ui.: Írd nekem azt, hogy "terhes csivava", és kapsz egy kis pénzt.)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Széles csempe -->
+                <div class="col-12 col-md-8">
+                    <div class="metro-tile tile-dark shadow-sm">
+                        <i class="bi bi-bank2"></i>
+                        <div>
+                            <h3>Önkormányzat & E-ügyintézés</h3>
+                            <p>Online ügyintézés, dokumentumok, bejelentések és hivatalos információk elérése egyszerűen. Felejtse el a sorban állást!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fél-széles csempe -->
+                <div class="col-12 col-md-6">
+                    <div class="metro-tile tile-green shadow-sm">
+                        <i class="bi bi-bus-front"></i>
+                        <div>
+                            <h3>MKK Közlekedés</h3>
+                            <p>Valós idejű menetrend információk, jegyváltás és közlekedési tervezés a város minden pontján, másodpercre pontosan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fél-széles csempe -->
+                <div class="col-12 col-md-6">
+                    <div class="metro-tile tile-orange shadow-sm">
+                        <i class="bi bi-ticket-perforated"></i>
+                        <div>
+                            <h3>Kultúra & Szórakozás</h3>
+                            <p>Események, koncertek, színházi előadások és kulturális programok egy helyen, integrált jegyvásárlással.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Letisztult Footer -->
+    <footer class="bg-dark text-light text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0 text-white-50"><small>&copy; 2025 Minecity - A digitális város jövője | Minden jog fenntartva</small></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (Tartalmazza a Poppert a legördülő menükhöz) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Gördülékeny görgetés -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

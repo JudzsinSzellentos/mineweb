@@ -1,0 +1,88 @@
+{
+  "1": {
+    "directions": {
+      "Arany tér > Egyetem M": [
+        {"stop": "Arany tér, Aut.-áll.", "time": "05:00"},
+        {"stop": "Arany tér Lakótelep", "time": "05:03"},
+        {"stop": "Hexagon-felső", "time": "05:06"},
+        {"stop": "Posta", "time": "05:08"},
+        {"stop": "Egyetem M", "time": "05:10"}
+      ],
+      "Egyetem M > Arany tér": [
+        {"stop": "Egyetem M", "time": "05:20"},
+        {"stop": "Posta", "time": "05:22"},
+        {"stop": "Hexagon-felső", "time": "05:24"},
+        {"stop": "Arany tér Lakótelep", "time": "05:27"},
+        {"stop": "Arany tér, Aut.-áll.", "time": "05:30"}
+      ]
+    }
+  },
+  "2": {
+    "directions": {
+      "Örs Bogyó tere M+H > Hungária tér > Kanosföld": [
+        {"stop": "Örs Bogyó tere M+H", "time": "05:00"},
+        {"stop": "Kocsis tér M", "time": "05:03"},
+        {"stop": "Kórház tér M", "time": "05:05"},
+        {"stop": "Hungária tér M", "time": "05:07"},
+        {"stop": "Park M", "time": "05:08"},
+        {"stop": "Kanosföld Városkapu M", "time": "05:10"},
+        {"stop": "Palota", "time": "05:13"},
+        {"stop": "Kanosföld", "time": "05:15"}
+      ],
+      "Kanosföld > Hungária tér > Örs Bogyó tere M+H": [
+        {"stop": "Kanosföld", "time": "05:20"},
+        {"stop": "Palota", "time": "05:22"},
+        {"stop": "Kanosföld Városkapu M", "time": "05:25"},
+        {"stop": "Park M", "time": "05:27"},
+        {"stop": "Hungária tér M", "time": "06:28"},
+        {"stop": "Kórház tér M", "time": "05:30"},
+        {"stop": "Kocsis tér M", "time": "05:32"},
+        {"stop": "Örs Bogyó tere M+H", "time": "05:35"}
+      ]
+    }
+  },
+  "2B": {
+    "directions": {
+        "Örs Bogyó tere M+H > Hexagon > Kanosföld": [
+            {"stop": "Örs Bogyó tere M+H", "time": "05:00"},
+            {"stop": "Kolompár Rafael utca", "time": "05:02"},
+            {"stop": "Temetői út", "time": "05:04"},
+            {"stop": "Hexagon-alsó", "time": "05:07"},
+            {"stop": "Kisarany sétány", "time": "05:09"},
+            {"stop": "Park M", "time": "05:10"},
+            {"stop": "Kanosföld Városkapu M", "time": "05:11"},
+            {"stop": "Palota", "time": "05:13"},
+            {"stop": "Kanosföld", "time": "05:15"}
+        ],
+        "Kanosföld > Hexagon > Örs Bogyó tere M+H": [
+            {"stop": "Kanosföld", "time": "05:20"},
+            {"stop": "Palota", "time": "05:22"},
+            {"stop": "Kanosföld Városkapu M", "time": "05:24"},
+            {"stop": "Park M", "time": "05:25"},
+            {"stop": "Kisarany sétány", "time": "05:26"},
+            {"stop": "Hexagon-alsó", "time": "05:28"},
+            {"stop": "Temetői út", "time": "05:31"},
+            {"stop": "Kolompár Rafael utca", "time": "05:33"},
+            {"stop": "Örs Bogyó tere M+H", "time": "05:35"}
+        ]
+    }
+  },
+    "3": {
+    "directions": {
+        "Hősök tere > Ágostontelep M": [
+            {"stop": "Hősök tere, Aut.-áll.", "time": "05:00"},
+            {"stop": "Hungária tér M", "time": "05:04"},
+            {"stop": "Arany sétány", "time": "05:06"},
+            {"stop": "Magasztos utca", "time": "05:09"},
+            {"stop": "Ágostontelep M", "time": "05:10"}
+        ],
+        "Ágostontelep M > Hősök tere": [
+            {"stop": "Ágostontelep M", "time": "05:15"},
+            {"stop": "Magasztos utca", "time": "05:16"},
+            {"stop": "Arany sétány", "time": "05:19"},
+            {"stop": "Hungária tér M", "time": "05:21"},
+            {"stop": "Hősök tere, Aut.-áll.", "time": "05:25"}
+        ]
+    }
+  }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecity Modpack</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* A TE SZÍNSKÁLÁD */
+        :root {
+            --bg: #1b1f1a;
+            --panel: #242b22;
+            --line: #3a4434;
+            --text: #e9ecdf;
+            --muted: #9aa68f;
+            --accent: #7fb24a;
+            --accent-dark: #5c8a34;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigáció */
+        .navbar {
+            background-color: var(--panel);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .brand .block {
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border: 2px solid var(--accent-dark);
+            border-radius: 0;
+        }
+
+        .nav-tag {
+            font-size: 0.75rem;
+            color: var(--muted);
+            border: 1px solid var(--line);
+            padding: 4px 12px;
+            letter-spacing: 0.5px;
+            margin-right: 15px;
+            background: var(--bg);
+        }
+
+        /* Főmenü gomb */
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-weight: 600;
+            padding: 8px 20px;
+            text-decoration: none;
+            transition: background 0.15s ease, transform 0.1s ease;
+            border-radius: 0;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--accent-dark);
+            color: var(--text);
+            transform: scale(0.95);
+        }
+
+        /* METRO Csempék */
+        .metro-tile {
+            height: 100%;
+            padding: 1.25rem;
+            background-color: rgba(127,178,74,0.06);
+            border: 1px solid var(--line);
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .metro-tile:hover {
+            transform: scale(0.98);
+            border-color: var(--accent);
+            background-color: rgba(127,178,74,0.12);
+            color: var(--text);
+        }
+
+        .metro-tile .icon-main {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .metro-tile-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .metro-tile-title .action-indicator {
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .metro-tile:hover .action-indicator {
+            transform: translateX(5px);
+        }
+
+        /* Kiegészítő osztályok a kártyákhoz */
+        .badge-system {
+            border: 1px solid var(--accent-dark);
+            color: var(--accent);
+            font-weight: normal;
+            background: rgba(0,0,0,0.2);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            margin-bottom: 4px;
+            display: inline-block;
+        }
+
+        .text-muted-custom {
+            color: var(--muted) !important;
+        }
+
+        .info-panel {
+            background-color: var(--panel);
+            border: 1px solid var(--line);
+            padding: 2.5rem;
+            height: 100%;
+        }
+
+        .metro-tile-mini {
+            min-height: 100px;
+        }
+
+        /* Szöveg, ami rákattintáskor jelenik meg */
+        .downloading-text {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--accent);
+            transform: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar sticky-top p-3">
+        <div class="container-fluid px-md-4">
+            <a href="#" class="brand">
+                <span class="block"></span>
+                Minecity Modpack
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="nav-tag d-none d-sm-inline-block">Minecraft 1.20.1 | Forge</span>
+                <a href="/index.html" class="menu-btn shadow-sm">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Főmenü</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-xl-5">
+                <div class="info-panel shadow-sm">
+                    <h1 class="mb-3">Kliens Változatok</h1>
+                    <p class="text-muted-custom fs-5 mb-4">
+                        Tudjuk, hogy nem mindenkinek van Paks II a gépében, ezért van 3 csatorna. Válaszd a géped specifikációihoz leginkább illő verziót azért, hogy játszható legyen a játék.
+                    </p>
+                    <p class="text-muted-custom">
+                        Ha nem vagy biztos a döntésben, a <strong>Sima</strong> verziót ajánljuk, amely a legtöbb modern rendszeren tökéletesen elfut. Amennyiben Curseforge-on szeretnéd játszani, kérlek írj nekem.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-7">
+                <h3 class="mb-3 font-weight-light text-muted-custom">Letöltési Csatornák</h3>
+                <!-- JS rendereli ide a csatornákat -->
+                <div class="row g-3" id="modpack-channels-container"></div>
+
+                <h3 class="mt-5 mb-3 font-weight-light text-muted-custom">Adminok Által Ajánlott Extrák</h3>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <!-- Az extrák is JS letöltést használnak mostantól -->
+                        <div onclick="startJsDownload(event, 'mods.zip', 'ext_modlist')" class="metro-tile metro-tile-mini shadow-sm">
+                            <i class="bi bi-file-earmark-zip icon-main" style="font-size: 1.5rem;"></i>
+                            <p class="text-muted-custom small mb-1">Kőkorszaki launcherekhez</p>
+                            <div class="metro-tile-title" style="font-size: 1rem;">
+                                Sima Modlista letöltése <span class="action-indicator" id="indicator-ext_modlist">→</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div onclick="startJsDownload(event, 'https://adoptium.net/download?link=https%3A%2F%2Fgithub.com%2Fadoptium%2Ftemurin17-binaries%2Freleases%2Fdownload%2Fjdk-17.0.20%252B8%2FOpenJDK17U-jre_x64_windows_hotspot_17.0.20_8.msi&vendor=Adoptium', 'ext_temurin')" class="metro-tile metro-tile-mini shadow-sm" style="border-left: 4px solid var(--accent);">
+                            <i class="bi bi-cup-hot icon-main" style="font-size: 1.5rem;"></i>
+                            <p class="text-muted-custom small mb-1">Optimális teljesítményhez</p>
+                            <div class="metro-tile-title" style="font-size: 1rem;">
+                                Temurin JRE letöltés <span class="action-indicator" id="indicator-ext_temurin">→</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS Letöltő és Generáló Szkript -->
+    <script>
+        const modpacks = [
+            {
+                id: "heavy",
+                title: "Nehéz",
+                icon: "bi-gpu-card",
+                desc: "A legszebb élmény. Tartalmazza a Distant Horizons-t a végtelen látótávolságért, és csak alap optimalizáló modokat használ. <strong>Fontos, hogy ez erősen experimentális, és egész instabil lehet a másik kettőhöz képest, kevés plusszal. </strong>",
+                ram: "8-10 GB",
+                cpu: "6 magos",
+                fileUrl: "Minecity nehéz 2.4.2.mrpack", // Később ide jön a valódi URL
+            },
+            {
+                id: "normal",
+                title: "Sima",
+                icon: "bi-display",
+                desc: "A standard verzió Distant Horizons nélkül. Beépített 1-2 startup tweakkel a gyorsabb és stabilabb betöltésért.",
+                ram: "4-6 GB",
+                cpu: "4 magos",
+                fileUrl: "Minecity 2.4.2.mrpack",
+            },
+            {
+                id: "light",
+                title: "Könnyített",
+                icon: "bi-feather",
+                desc: "A leggyorsabb verzió. Teljesen lecsupaszítva, rengeteg startup argumentummal és szigorú optimalizációval gyengébb gépekre.",
+                ram: "3-4 GB",
+                cpu: "2-4 magos",
+                fileUrl: "Minecity 2.4.2 könnyített.mrpack",
+            }
+        ];
+
+        // HTML Kártyák renderelése
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('modpack-channels-container');
+            let htmlContent = '';
+
+            modpacks.forEach(pack => {
+                // Figyeld meg: a <a> helyett egy <div>-et használunk 'onclick' eseménnyel!
+                htmlContent += `
+                    <div class="col-12 col-md-4">
+                        <div onclick="startJsDownload(event, '${pack.fileUrl}', '${pack.id}')" class="metro-tile shadow-sm h-100 py-3">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <i class="bi ${pack.icon} icon-main"></i>
+                                    <div class="text-end">
+                                        <span class="badge-system"><i class="bi bi-memory"></i> ${pack.ram}</span><br>
+                                        <span class="badge-system"><i class="bi bi-cpu"></i> ${pack.cpu}</span>
+                                    </div>
+                                </div>
+                                <p class="text-muted-custom small mb-4">${pack.desc}</p>
+                            </div>
+
+                            <div class="metro-tile-title">
+                                ${pack.title}
+                                <span class="action-indicator" id="indicator-${pack.id}">→</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = htmlContent;
+        });
+
+        // ==========================================
+        // JS LETÖLTÉSI LOGIKA
+        // ==========================================
+       function startJsDownload(event, fileUrl, indicatorId) {
+            // 1. Vizuális visszajelzés
+            const indicator = document.getElementById(`indicator-${indicatorId}`);
+            const originalContent = indicator.innerHTML;
+
+            if(indicator) {
+                indicator.innerHTML = `<i class="bi bi-check2"></i> Letöltve`;
+                indicator.classList.add('downloading-text');
+
+                setTimeout(() => {
+                    indicator.innerHTML = originalContent;
+                    indicator.classList.remove('downloading-text');
+                }, 2000);
+            }
+
+            // 2. Golyóálló letöltési módszer
+            // Létrehozunk egy rejtett iframet (ez a legstabilabb, az oldal se villan egyet)
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = fileUrl;
+            document.body.appendChild(iframe);
+
+            // Pár másodperc múlva letakarítjuk a dom-ból, nehogy szemeteljük a memóriát
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

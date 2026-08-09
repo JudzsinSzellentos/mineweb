@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecity Katasztrófavédelem</title>
+    <style>
+        /* Alapvető stílusok */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 0 20px;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        /* Fejléc */
+        header {
+            background-color: #c0392b;
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+
+        header p {
+            margin-top: 5px;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Szekciók általános stílusa */
+        section {
+            padding: 25px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            color: #c0392b;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 2em;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.5em;
+            margin-top: 30px;
+        }
+
+        /* Toborzás szekció */
+        .recruitment-section {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .recruitment-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .recruitment-card h3 {
+            margin-top: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* Gomb stílus */
+        .cta-button {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Hírek szekció */
+        .news-item {
+            margin-bottom: 15px;
+        }
+        
+        .news-item strong {
+            color: #2c3e50;
+        }
+        
+        /* Lábléc */
+        footer {
+            background-color: #34495e;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        footer h2 {
+            color: #fff;
+            border-bottom-color: #95a5a6;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+        
+        footer .emergency-call {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        code {
+            background-color: #e8e8e8;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: "Courier New", Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+    <a href="/index.html">Honlap</a>
+    <div class="container">
+        <header>
+            <h1>Minecity Védelmében</h1>
+            <p>Ismerje Meg és Csatlakozzon a Katasztrófavédelemhez!</p>
+        </header>
+
+        <main>
+            <section id="bemutatkozas">
+                <h2>Bemutatkozás: Minecity Védőhálója</h2>
+                <p>Minecity Önkormányzata elkötelezett a város lakosságának biztonsága mellett. Katasztrófavédelmi szervezetünk a nap 24 órájában azon dolgozik, hogy megelőzze a veszélyhelyzeteket, elhárítsa a károkat és segítséget nyújtson a bajbajutottaknak.</p>
+                <h3>Fő feladataink:</h3>
+                <ul>
+                    <li><strong>Tűzvédelem és műszaki mentés:</strong> Hivatásos tűzoltóink elsődleges feladata a tüzek oltása és a műszaki mentések végrehajtása, legyen szó közlekedési balesetről vagy viharkárról.</li>
+                    <li><strong>Polgári védelem:</strong> Célunk a lakosság felkészítése a lehetséges katasztrófahelyzetekre, mint például árvíz, rendkívüli időjárás vagy ipari baleset.</li>
+                    <li><strong>Iparbiztonság:</strong> Ellenőrizzük a város területén működő veszélyes üzemeket, hogy megelőzzük az ipari katasztrófákat.</li>
+                    <li><strong>Önkéntesek koordinálása:</strong> Szorosan együttműködünk a városban működő önkéntes tűzoltó egyesületekkel és mentőcsoportokkal.</li>
+                </ul>
+            </section>
+
+            <section id="toborzas">
+                <h2>Legyen Ön is Hős: Toborzás és Önkéntesség</h2>
+                <p>Csatlakozzon hozzánk, és tegyen a közösségért! Várjuk mind a hivatásos pályát választók, mind az önkéntes segítők jelentkezését.</p>
+                <div class="recruitment-section">
+                    <div class="recruitment-card">
+                        <h3>Hivatásos Szolgálat: Legyen Tűzoltó!</h3>
+                        <p>Szeretne egy elismert, bajtársias csapat tagja lenni, ahol a hivatása életek mentése?</p>
+                        <strong>Amit kínálunk:</strong>
+                        <ul>
+                            <li>Stabil, kiszámítható életpálya</li>
+                            <li>Versenyképes illetmény és juttatások</li>
+                            <li>24/48 órás szolgálati rend</li>
+                            <li>Magas szintű szakmai képzés</li>
+                        </ul>
+                        <strong>Jelentkezési feltételek:</strong>
+                        <ul>
+                            <li>Betöltött 18. életév és magyar állampolgárság</li>
+                            <li>Büntetlen előélet</li>
+                            <li>Középfokú végzettség (érettségi)</li>
+                            <li>Egészségi, pszichikai és fizikai alkalmasság</li>
+                        </ul>
+                         <a href="https://forms.office.com/r/faC0y4stne" class="cta-button">Jelentkezem most!</a>
+                    </div>
+                    <div class="recruitment-card">
+                        <h3>Önkéntes Szolgálat: Segítsen Ön is!</h3>
+                        <p>Nem minden hős visel egyenruhát! Az önkéntesek nélkülözhetetlen szerepet töltenek be a katasztrófavédelemben.</p>
+                        <strong>Miért érdemes önkéntesnek állni?</strong>
+                         <ul>
+                            <li>Segíthet a közösségén</li>
+                            <li>Értékes tudást szerezhet</li>
+                            <li>Egy összetartó csapat tagja lehet</li>
+                        </ul>
+                        <p>Minecity területén több önkéntes tűzoltó egyesület és polgári védelmi csoport is működik. Keressen minket bizalommal!</p>
+                        <a href="https://forms.office.com/r/faC0y4stne" class="cta-button">Érdeklődöm az önkéntességről</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tajekoztato">
+                <h2>Lakossági Tájékoztató: Készüljön Fel Velünk!</h2>
+                <p>A biztonság közös felelősségünk. Az alábbiakban hasznos információkkal és tanácsokkal segítjük Önt és családját, hogy felkészülhessenek a leggyakoribb veszélyhelyzetekre.</p>
+                <ul>
+                    <li>Viharok és extrém időjárás</li>
+                    <li>Ár- és belvízvédelem</li>
+                    <li>Tűzmegelőzés a háztartásban</li>
+                    <li>Szén-monoxid-mérgezés megelőzése</li>
+                    <li>Katasztrófavédelmi riasztás</li>
+                </ul>
+                 <p><em>Részletes tájékoztató anyagainkat hamarosan letölthető formában is elérhetővé tesszük.</em></p>
+            </section>
+            
+            <section id="hirek">
+                <h2>Hírek és Közlemények</h2>
+                <div class="news-item">
+                    <p><strong>2025. szeptember 28. - Sikeres viharkár-elhárítás a belvárosban:</strong> A hétvégi felhőszakadást követően egységeink több mint 30 helyszínen avatkoztak be.</p>
+                </div>
+                <div class="news-item">
+                    <p><strong>2025. október 15. - Nyílt nap a tűzoltóságon:</strong> Szeretettel várunk minden érdeklődőt a laktanyánkban tartandó nyílt napunkon!</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <h2>Kapcsolat</h2>
+            <p><strong>Minecity Katasztrófavédelmi Kirendeltség</strong></p>
+            <p>Cím: 1009 Minecity, Rézbányai út 2..</p>
+            <p>Telefonszám (nem segélyhívó): <code>-</code></p>
+            <p>E-mail: <code>katved@mcty.net</code></p>
+            <p class="emergency-call">Vészhelyzet esetén azonnal hívja a 112-es segélyhívó számot!</p>
+        </footer>
+    </div>
+
+</body>
+</html>

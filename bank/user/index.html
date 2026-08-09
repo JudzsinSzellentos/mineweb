@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecity Bank - Személyeknek</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0c10;
+            --surface: #111318;
+            --surface-2: #1a1d24;
+            --border: #2a2e38;
+            --accent: #00e5ff;
+            --accent-dim: rgba(0, 229, 255, 0.12);
+            --accent-glow: rgba(0, 229, 255, 0.35);
+            --valid: #00e676;
+            --valid-dim: rgba(0, 230, 118, 0.12);
+            --invalid: #ff1744;
+            --invalid-dim: rgba(255, 23, 68, 0.12);
+            --text-primary: #e8eaf0;
+            --text-muted: #6b7385;
+            --text-label: #8892a4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 30px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Radial glow */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 400px;
+            background: radial-gradient(ellipse, rgba(0,229,255,0.07) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeDown 0.6s ease both;
+        }
+
+        .header-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .header-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 14px auto 0;
+        }
+
+        /* Scanner panel */
+        .scanner-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .scanner-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .scanner-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .scanner-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        #reader {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* Override html5-qrcode default styles */
+        #reader__scan_region {
+            background: #000 !important;
+        }
+
+        #reader__dashboard {
+            background: var(--surface-2) !important;
+            border: none !important;
+            border-top: 1px solid var(--border) !important;
+            padding: 12px !important;
+        }
+
+        #reader__dashboard_section_csr span,
+        #reader__dashboard_section_fsr span,
+        #reader__dashboard_section_swaplink {
+            color: var(--text-muted) !important;
+            font-family: 'IBM Plex Mono', monospace !important;
+            font-size: 0.75rem !important;
+        }
+
+        #reader__dashboard_section_csr button,
+        #reader__dashboard_section_fsr button {
+            background: var(--accent-dim) !important;
+            color: var(--accent) !important;
+            border: 1px solid var(--accent) !important;
+            border-radius: 6px !important;
+            font-family: 'IBM Plex Mono', monospace !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.05em !important;
+            padding: 6px 14px !important;
+            cursor: pointer !important;
+            transition: background 0.2s !important;
+        }
+
+        #reader__dashboard_section_csr button:hover,
+        #reader__dashboard_section_fsr button:hover {
+            background: rgba(0, 229, 255, 0.22) !important;
+        }
+
+        select {
+            background: var(--surface-2) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 6px !important;
+            font-family: 'IBM Plex Mono', monospace !important;
+            font-size: 0.75rem !important;
+            padding: 4px 8px !important;
+        }
+
+        /* Result panel */
+        #result {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            animation: fadeUp 0.6s 0.2s ease both;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Valid state */
+        #result.valid-state {
+            border-color: var(--valid);
+            background: linear-gradient(135deg, var(--surface), rgba(0,230,118,0.05));
+            box-shadow: 0 0 30px rgba(0,230,118,0.08), inset 0 1px 0 rgba(0,230,118,0.15);
+        }
+
+        #result.valid-state::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--valid), transparent);
+        }
+
+        /* Invalid state */
+        #result.invalid-state {
+            border-color: var(--invalid);
+            background: linear-gradient(135deg, var(--surface), rgba(255,23,68,0.05));
+            box-shadow: 0 0 30px rgba(255,23,68,0.08), inset 0 1px 0 rgba(255,23,68,0.15);
+        }
+
+        #result.invalid-state::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--invalid), transparent);
+        }
+
+        /* Result content inner styles */
+        .result-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .result-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .result-row {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 18px;
+        }
+
+        .result-field {
+            flex: 1;
+        }
+
+        .result-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .result-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 16px 0;
+        }
+
+        .result-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-valid {
+            background: var(--valid-dim);
+            color: var(--valid);
+            border: 1px solid rgba(0,230,118,0.3);
+        }
+
+        .status-valid::before {
+            background: var(--valid);
+            box-shadow: 0 0 6px var(--valid);
+            animation: pulse 2s infinite;
+        }
+
+        .status-expired {
+            background: var(--invalid-dim);
+            color: var(--invalid);
+            border: 1px solid rgba(255,23,68,0.3);
+        }
+
+        .status-expired::before {
+            background: var(--invalid);
+        }
+
+        .result-meta {
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        /* Unknown ID result */
+        .unknown-id {
+            text-align: center;
+            width: 100%;
+        }
+
+        .unknown-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--invalid);
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .unknown-id-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .unknown-id-text strong {
+            color: var(--text-label);
+        }
+
+        /* Animations */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-tag">// Minecity Access Control System</div>
+            <h1>Személyi <span>Igazolvány</span><br>Ellenőrző</h1>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="scanner-panel">
+            <div class="scanner-label">QR Scanner</div>
+            <div id="reader"></div>
+        </div>
+
+        <div id="result">Initializing database...</div>
+    </div>
+
+    <script>
+        let ticketDatabase = {};
+
+        async function loadDatabase() {
+            try {
+                const response = await fetch('index.json');
+                if (!response.ok) throw new Error("Elbaszódott az adatbázis!");
+                
+                ticketDatabase = await response.json();
+                document.getElementById('result').innerText = "Olvasd be a kameráddal vagy töltsd fel a személyi igazolványod.";
+                startScanner();
+            } catch (err) {
+                document.getElementById('result').classList.add('invalid-state');
+                document.getElementById('result').innerHTML = `<div class="unknown-id"><div class="unknown-title">Adatbázis Hiba</div><div class="unknown-id-text">${err.message}<br>Make sure index.json exists and you are using a web server.</div></div>`;
+            }
+        }
+
+        function onScanSuccess(decodedText) {
+            const resultDiv = document.getElementById('result');
+            
+            const ticket = ticketDatabase[decodedText];
+            const currentTime = Math.floor(Date.now() / 1000); 
+
+            if (ticket) {
+                const isExpired = currentTime > ticket.valid_until;
+                const expiryDate = new Date(ticket.valid_until * 1000).toLocaleDateString();
+
+                resultDiv.className = isExpired ? "invalid-state" : "valid-state";
+
+                resultDiv.innerHTML = `
+                    <div style="width:100%">
+                        <div class="result-label">Név:</div>
+                        <div class="result-name">${ticket.guest_name}</div>
+                        
+                        <div class="result-row">
+                            <div class="result-field">
+                                <div class="result-label">Azonosító:</div>
+                                <div class="result-value">#${ticket.guest_number}</div>
+                            </div>
+                            <div class="result-field">
+                                <div class="result-label">Egyenleg:</div>
+                                <div class="result-value">${ticket.info}</div>
+                            </div>
+                        </div>
+
+                        <hr class="result-divider">
+
+                        <div class="result-footer">
+                            <div class="status-badge ${isExpired ? 'status-expired' : 'status-valid'}">
+                                ${isExpired ? 'Gecire lejárt, bazmeg!' : 'Kurva jó!'}
+                            </div>
+                            <div class="result-meta">
+                                Valid until: ${expiryDate}<br>
+                                ID: ${decodedText}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                resultDiv.className = "invalid-state";
+                resultDiv.innerHTML = `
+                    <div class="unknown-id">
+                        <div class="unknown-title">Gecire nincs ilyen igazolvány, baszod</div>
+                        <div class="unknown-id-text">The ID <strong>${decodedText}</strong> Rohadtul nem jó.</div>
+                    </div>
+                `;
+            }
+        }
+
+        function startScanner() {
+            let html5QrcodeScanner = new Html5QrcodeScanner("reader", { 
+                fps: 10, 
+                qrbox: { width: 250, height: 250 }
+            });
+            html5QrcodeScanner.render(onScanSuccess);
+        }
+
+        loadDatabase();
+    </script>
+</body>
+</html>

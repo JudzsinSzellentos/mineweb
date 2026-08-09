@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-mart - A Város Szívében</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --orange: #EB651B;
+            --green: #47831F;
+            --dark: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--orange) 0%, var(--green) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(255, 255, 255, 0.03) 50px,
+                    rgba(255, 255, 255, 0.03) 100px
+                );
+            animation: slide 60s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50%, -50%); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .hero-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+            animation: fadeInScale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--white);
+            font-weight: 300;
+            animation: fadeInUp 1.4s ease-out 0.3s both;
+        }
+        
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+        
+        .scroll-indicator::after {
+            content: '↓';
+            color: var(--white);
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(15px); }
+        }
+        
+        /* Division Cards */
+        .divisions {
+            padding: 8rem 2rem;
+            background: var(--white);
+        }
+        
+        .divisions-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-intro {
+            text-align: center;
+            margin-bottom: 6rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--orange), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .division-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .division-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 60px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+        
+        .division-card:nth-child(1) { animation-delay: 0.1s; }
+        .division-card:nth-child(2) { animation-delay: 0.2s; }
+        .division-card:nth-child(3) { animation-delay: 0.3s; }
+        
+        .division-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 80px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-size: 30px 30px;
+        }
+        
+        .card-header.standard {
+            background: var(--orange);
+        }
+        
+        .card-header.standard::before {
+            background-image: 
+                linear-gradient(45deg, var(--white) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--white) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--white) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--white) 75%);
+        }
+        
+        .card-header.cafe {
+            background: linear-gradient(135deg, var(--orange) 0%, #d85310 100%);
+        }
+        
+        .card-header.cafe::before {
+            background-image: radial-gradient(circle, var(--white) 2px, transparent 2px);
+            background-size: 25px 25px;
+        }
+        
+        .card-header.alfa {
+            background: var(--green);
+        }
+        
+        .card-header.alfa::before {
+            background-image: 
+                repeating-linear-gradient(90deg, var(--white) 0px, var(--white) 2px, transparent 2px, transparent 20px),
+                repeating-linear-gradient(0deg, var(--white) 0px, var(--white) 2px, transparent 2px, transparent 20px);
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            padding: 15px;
+        }
+        
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-placeholder .logo-text {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .card-body {
+            padding: 2.5rem;
+        }
+        
+        .card-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .card-type {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        
+        .card-description {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        
+        .features {
+            list-style: none;
+        }
+        
+        .features li {
+            padding: 0.7rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .features.standard li::before { color: var(--orange); }
+        .features.cafe li::before { color: var(--orange); }
+        .features.alfa li::before { color: var(--green); }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--orange), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-text {
+            color: #999;
+            font-size: 0.95rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange), var(--green));
+            margin: 2rem auto;
+            border-radius: 3px;
+        }
+        
+        /* Locations Section */
+        .locations {
+            background: #f8f8f8;
+            padding: 8rem 2rem;
+        }
+        
+        .locations-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .location-category {
+            margin-bottom: 6rem;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+        
+        .location-category:nth-child(2) { animation-delay: 0.1s; }
+        .location-category:nth-child(3) { animation-delay: 0.2s; }
+        .location-category:nth-child(4) { animation-delay: 0.3s; }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid;
+        }
+        
+        .category-header.standard { border-color: var(--orange); }
+        .category-header.cafe { border-color: var(--orange); }
+        .category-header.alfa { border-color: var(--green); }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+            overflow: hidden;
+            padding: 10px;
+        }
+        
+        .category-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .category-icon .icon-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+        
+        .category-icon.standard { background: var(--orange); }
+        .category-icon.cafe { background: linear-gradient(135deg, var(--orange) 0%, #d85310 100%); }
+        .category-icon.alfa { background: var(--green); }
+        
+        .category-title-block h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        
+        .category-count {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .location-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .location-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+        
+        .location-card.standard::before { background: var(--orange); }
+        .location-card.cafe::before { background: var(--orange); }
+        .location-card.alfa::before { background: var(--green); }
+        
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        
+        .location-card:hover::before {
+            width: 8px;
+        }
+        
+        .location-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+        
+        .location-address {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .location-address::before {
+            content: '📍';
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        
+        .location-info {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            color: #777;
+        }
+        
+        .info-item strong {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .division-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .divisions {
+                padding: 4rem 1rem;
+            }
+            
+            .section-intro {
+                margin-bottom: 3rem;
+            }
+            
+            .locations {
+                padding: 4rem 1rem;
+            }
+            
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .location-category {
+                margin-bottom: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-logo">S-MART</h1>
+            <p class="hero-tagline">A Város Szívében</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Divisions Section -->
+    <section class="divisions">
+        <div class="divisions-container">
+            <div class="section-intro">
+                <h2 class="section-title">Három Divízió, Egy Minőség</h2>
+                <p class="section-subtitle">Mindent egy helyen, ami a mindennapjaidhoz kell</p>
+            </div>
+
+            <div class="division-grid">
+                <!-- S-mart Standard -->
+                <div class="division-card">
+                    <div class="card-header standard">
+                        <div class="logo-placeholder">
+                            <!-- Replace src with your actual logo path -->
+                            <img src="logo-1.jpg" alt="S-mart Logo">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">S-mart</h3>
+                        <p class="card-type">Kisbolt</p>
+                        <p class="card-description">
+                            A klasszikus S-mart kisboltok a szomszédság szívében. Gyors vásárlás, barátságos kiszolgálás, mindennapi termékek széles választéka.
+                        </p>
+                        <ul class="features standard">
+                            <li>Napi friss pékáruk és tejtermékek</li>
+                            <li>Helyi beszállítóktól származó termékek</li>
+                            <li>Gyors és kényelmes vásárlás</li>
+                            <li>Reggel 6-tól este 10-ig nyitva*</li>
+                            <li>(szinte) Minden sarkon megtalálható</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- S-mart Café -->
+                <div class="division-card">
+                    <div class="card-header cafe">
+                        <div class="logo-placeholder">
+                            <!-- Replace src with your actual logo path -->
+                            <img src="logo-2.png" alt="S-mart Café Logo">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">S-mart Café</h3>
+                        <p class="card-type">Kávézó & Mini Market</p>
+                        <p class="card-description">
+                            Több mint kávézó. Élvezd a frissen főzött kávét, miközben intézed a napi bevásárlást. Kényelmes ülőhelyek, wifi, és persze a legfontosabb termékek.
+                        </p>
+                        <ul class="features cafe">
+                            <li>Specialty kávék és frissítők</li>
+                            <li>Házi készítésű sütemények</li>
+                            <li>Alapvető élelmiszerek és italok</li>
+                            <li>Ingyenes wifi és ülőhelyek</li>
+                            <li>Ideális találkozó- és munkahely</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- S-mart Alfa -->
+                <div class="division-card">
+                    <div class="card-header alfa">
+                        <div class="logo-placeholder">
+                            <!-- Replace src with your actual logo path -->
+                            <img src="logo-3.png" alt="S-mart Alfa Logo">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">S-mart Alfa</h3>
+                        <p class="card-type">Szupermarket</p>
+                        <p class="card-description">
+                            A heti nagybevásárlás helyszíne. Nagyobb alapterület, szélesebb választék, komplex vásárlási lehetőségek – mindig helyi jelleggel.
+                        </p>
+                        <ul class="features alfa">
+                            <li>Teljes élelmiszer- és italválaszték</li>
+                            <li>Friss hús-, hal- és zöldségpult</li>
+                            <li>Háztartási és drogéria termékek</li>
+                            <li>Hétvégi akciók és családi csomagok</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations">
+        <div class="locations-container">
+            <div class="section-intro">
+                <h2 class="section-title">Helyszíneink</h2>
+                <p class="section-subtitle">Mindig a közeledben</p>
+            </div>
+
+            <!-- S-mart Standard Locations -->
+            <div class="location-category">
+                <div class="category-header standard">
+                    <div class="category-icon standard">
+                        <!-- Replace src with your actual logo path -->
+                        <img src="logo-1.jpg" alt="S-mart">
+                    </div>
+                    <div class="category-title-block">
+                        <h3>S-mart Kisboltok</h3>
+                        <p class="category-count">Mindenhol megtalálod.</p>
+                    </div>
+                </div>
+                <div class="locations-grid">
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Bugló</h4>
+                        <p class="location-address">Kolompár Rafael Körút 23/B, F/4</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Bogyómező</h4>
+                        <p class="location-address">Kalvin Klein tér 4., F/1</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Borárus tér</h4>
+                        <p class="location-address">Borárus tér 5.</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Gyárváros</h4>
+                        <p class="location-address">Röszke utca 2., F/0</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Farkas</h4>
+                        <p class="location-address">Pusztadiósfarkasegyháza, Piactér 3.</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Karalábés</h4>
+                        <p class="location-address">Majkásvölgyi út 1/B, F/4</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                    <div class="location-card standard">
+                        <h4 class="location-name">S-mart Bugló 2</h4>
+                        <p class="location-address">Temetői út 33/A, F/2</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 6:00-22:00</span>
+                            <span class="info-item"><strong>Sz-V:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S-mart Café Locations -->
+            <div class="location-category">
+                <div class="category-header cafe">
+                    <div class="category-icon cafe">
+                        <!-- Replace src with your actual logo path -->
+                        <img src="logo-2.png    " alt="S-mart Café">
+                    </div>
+                    <div class="category-title-block">
+                        <h3>S-mart Café</h3>
+                        <p class="category-count">Kedvenc kávéid, megoldható áron.</p>
+                    </div>
+                </div>
+                <div class="locations-grid">
+                    <div class="location-card cafe">
+                        <h4 class="location-name">S-mart Café Pláza</h4>
+                        <p class="location-address">Szálló Pláza Bevásárlóközpont</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-V:</strong> 7:00-21:00</span>
+                            <span class="info-item">☕ Terasz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S-mart Alfa Locations -->
+            <div class="location-category">
+                <div class="category-header alfa">
+                    <div class="category-icon alfa">
+                        <!-- Replace src with your actual logo path -->
+                        <img src="logo-3.png" alt="S-mart Alfa">
+                    </div>
+                    <div class="category-title-block">
+                        <h3>S-mart Alfa Szupermarketek</h3>
+                        <p class="category-count">Nagy(obb) boltok.</p>
+                    </div>
+                </div>
+                <div class="locations-grid">
+                    <div class="location-card alfa">
+                        <h4 class="location-name">S-mart Alfa Kanosföld</h4>
+                        <p class="location-address">II. Keron Pál Papító tere 1.</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-Sz:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="locations-grid">
+                    <div class="location-card alfa">
+                        <h4 class="location-name">S-mart Alfa Bloktown</h4>
+                        <p class="location-address">Beron út 13.</p>
+                        <div class="location-info">
+                            <span class="info-item"><strong>H-Sz:</strong> 7:00-21:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">S-MART</div>
+        <div class="footer-divider"></div>
+        <p class="footer-text">
+            * Az S-mart boltok csak hétköznapokon tartanak nyitva 06:00 és 22:00 óra között, hétvégén más nyitvartás érvényes. <br>
+            A város szívében, a szomszédságban, minden nap.<br>
+            © 2026 S-mart. Minden jog fenntartva. <br>
+            1003 Minecity, Mentőtisztek útja 3. <br>
+            Adó/Cégjegyzék száma: 145207001
+        </p>
+    </footer>
+</body>
+</html>

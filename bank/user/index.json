@@ -1,0 +1,20 @@
+{
+  "KFZ00422": {
+    "guest_name": "Példa Aladár",
+    "guest_number": "KFZ00422",
+    "info": "3000 F$",
+    "valid_until": 1803241302
+  },
+  "KFZ00423": {
+    "guest_name": "Dill D. Ódor",
+    "guest_number": "KFZ00423",
+    "info": "3000 F$",
+    "valid_until": 1708546902
+  },
+  "TICKET_103": {
+    "guest_name": "Sam Taylor",
+    "guest_number": "007",
+    "info": "Staff Pass",
+    "valid_until": 1893456000
+  }
+}

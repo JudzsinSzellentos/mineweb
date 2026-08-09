@@ -1,0 +1,187 @@
+/* ---- CSS Változók ---- */
+:root {
+  --primary-color: #005baa;
+  --secondary-color: #003f73;
+  --text-color: #222;
+  --background-color: #f4f4f9;
+  --light-text-color: #fff;
+  --card-background: #fff;
+  --success-color: #4CAF50;
+  --success-bg-color: #e0f7e0;
+  --border-radius: 8px;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Alapbeállítások ---- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* ---- Fejléc és Navigáció ---- */
+.main-header {
+  background-color: var(--primary-color);
+  color: var(--light-text-color);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.main-header h1 { margin: 0; }
+.main-header p { margin: 0.2rem 0 0; opacity: 0.9; }
+
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  background-color: var(--secondary-color);
+  padding: 0.8rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.main-nav a {
+  color: var(--light-text-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+.main-nav a:hover {
+  transform: scale(1.1);
+}
+
+/* ---- Fő tartalom ---- */
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: grid;
+  gap: 2rem;
+}
+
+section h2 {
+  border-bottom: 3px solid var(--primary-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---- Újrahasznosítható Komponensek ---- */
+.card {
+  background-color: var(--card-background);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+.card.tip {
+  border-left: 5px solid var(--success-color);
+  background-color: var(--success-bg-color);
+}
+.card.fact {
+  border-left: 5px solid var(--primary-color);
+}
+
+/* ---- Kereső ---- */
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+#stopInput {
+  flex-grow: 1;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+}
+#searchButton {
+  background-color: var(--primary-color);
+  color: var(--light-text-color);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+#searchButton:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ---- Eredménytáblázat ---- */
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+.results-table th, .results-table td {
+  text-align: left;
+  padding: 0.8rem;
+  border-bottom: 1px solid #ddd;
+}
+.results-table th {
+  background-color: #f2f2f2;
+}
+.results-table tr:hover {
+  background-color: #f9f9f9;
+}
+.results-table td:last-child {
+  font-family: monospace;
+  font-size: 0.9em;
+  color: #333;
+}
+
+
+/* ---- Menetrendi lista stílusai ---- */
+.line-details {
+  margin-bottom: 0.5rem;
+  border-radius: var(--border-radius);
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+.line-details[open] summary {
+  background-color: var(--primary-color);
+  color: var(--light-text-color);
+}
+summary {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  background-color: #fff;
+  font-size: 1.2rem;
+  transition: background-color 0.2s;
+}
+summary:hover {
+  background-color: #f0f0f0;
+}
+.vehicle-icon {
+  margin-right: 0.75rem;
+}
+.line-content {
+  padding: 0.5rem 1.5rem 1.5rem;
+  border-top: 1px solid #ddd;
+  background: #fdfdfd;
+}
+.direction-table {
+    margin-top: 1.5rem;
+}
+
+/* ---- Térkép és képek ---- */
+.map-container img, .section-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--border-radius);
+}
+
+
+/* ---- Lábléc ---- */
+.main-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: var(--secondary-color);
+  color: var(--light-text-color);
+  margin-top: 2rem;
+}
+
+[hidden] {
+  display: none !important;
+}
