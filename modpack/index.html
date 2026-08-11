@@ -201,7 +201,7 @@
             </div>
 
             <div class="col-12 col-xl-7">
-                <h3 class="mb-3 font-weight-light text-muted-custom">Letöltési Csatornák</h3>
+                <h3 class="mb-3 font-weight-light text-muted-custom">| Letöltési Csatornák | Jelenlegi  verzió: 2.4.3 |</h3>
                 <!-- JS rendereli ide a csatornákat -->
                 <div class="row g-3" id="modpack-channels-container"></div>
 
@@ -209,7 +209,7 @@
                 <div class="row g-3">
                     <div class="col-12 col-md-6">
                         <!-- Az extrák is JS letöltést használnak mostantól -->
-                        <div onclick="startJsDownload(event, 'mods.zip', 'ext_modlist')" class="metro-tile metro-tile-mini shadow-sm">
+                        <div onclick="startJsDownload(event, 'https://github.com/JudzsinSzellentos/mineweb/releases/tag/modlista', 'ext_modlist')" class="metro-tile metro-tile-mini shadow-sm">
                             <i class="bi bi-file-earmark-zip icon-main" style="font-size: 1.5rem;"></i>
                             <p class="text-muted-custom small mb-1">Kőkorszaki launcherekhez</p>
                             <div class="metro-tile-title" style="font-size: 1rem;">
@@ -242,7 +242,7 @@
                 desc: "A legszebb élmény. Tartalmazza a Distant Horizons-t a végtelen látótávolságért, és csak alap optimalizáló modokat használ. <strong>Fontos, hogy ez erősen experimentális, és egész instabil lehet a másik kettőhöz képest, kevés plusszal. </strong>",
                 ram: "8-10 GB",
                 cpu: "6 magos",
-                fileUrl: "Minecity nehéz 2.4.2.mrpack", // Később ide jön a valódi URL
+                fileUrl: "Minecity nehéz 2.4.3.mrpack", // Később ide jön a valódi URL
             },
             {
                 id: "normal",
@@ -251,7 +251,7 @@
                 desc: "A standard verzió Distant Horizons nélkül. Beépített 1-2 startup tweakkel a gyorsabb és stabilabb betöltésért.",
                 ram: "4-6 GB",
                 cpu: "4 magos",
-                fileUrl: "Minecity 2.4.2.mrpack",
+                fileUrl: "Minecity 2.4.3.mrpack",
             },
             {
                 id: "light",
@@ -260,7 +260,7 @@
                 desc: "A leggyorsabb verzió. Teljesen lecsupaszítva, rengeteg startup argumentummal és szigorú optimalizációval gyengébb gépekre.",
                 ram: "3-4 GB",
                 cpu: "2-4 magos",
-                fileUrl: "Minecity 2.4.2 könnyített.mrpack",
+                fileUrl: "Minecity 2.4.3 könnyített.mrpack",
             }
         ];
 
