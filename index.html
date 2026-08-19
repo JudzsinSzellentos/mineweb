@@ -66,13 +66,32 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 1.1s ease-in-out, transform 8s ease-out;
-            transform: scale(1.02);
+            transform: scale(1);
+            transition: opacity 1.1s ease-in-out;
         }
 
         .hero-panorama img.panorama-img.active {
             opacity: 1;
-            transform: scale(1.08);
+        }
+
+        /* Nagyon könnyed, egyenletes "Ken Burns" zoom.
+           Animációval (nem transition-nel) indul, így mindig 0-ról fut,
+           soha nem "ugrik" vissza egy félbeszakadt átmenetből – ettől lesz akadásmentes.
+           Kikapcsoláshoz: állítsd a JS-ben a ZOOM_ENABLED értékét false-ra,
+           ekkor ez az osztály sosem kerül rá a képekre. */
+        @keyframes kenburns {
+            from { transform: scale(1); }
+            to   { transform: scale(1.045); }
+        }
+
+        .hero-panorama img.panorama-img.zooming {
+            animation: kenburns linear forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-panorama img.panorama-img.zooming {
+                animation: none;
+            }
         }
 
         /* Sötétítő átmenet, hogy a szöveg mindig olvasható maradjon a képen */
@@ -352,6 +371,12 @@
             const MAX_INDEX = 13;
             const CHANGE_INTERVAL_MS = 10000;
 
+            // Állítsd false-ra, ha egyáltalán nem szeretnél zoomot, csak sima kereszt-áttűnést.
+            const ZOOM_ENABLED = true;
+            // A zoom kicsit tovább tartson, mint a váltási időköz, hogy sose érjen
+            // "hirtelen" a végére, mielőtt a kép amúgy is elhalványul.
+            const ZOOM_DURATION_MS = CHANGE_INTERVAL_MS * 1.4;
+
             const imgA = document.getElementById('panoramaImgA');
             const imgB = document.getElementById('panoramaImgB');
             const fallback = document.getElementById('panoramaFallback');
@@ -389,11 +414,30 @@
                 const idx = randomIndex();
                 const src = '/panorama/panorama' + idx + '.png';
 
+                // A most még láthatatlan képet nullázzuk: nincs animáció, nincs
+                // korábbi zoom-állapot, hogy a következő indítás mindig 0-ról,
+                // simán fusson – innen tűnik el az "akadozás".
+                inactiveImg.classList.remove('active', 'zooming');
+                inactiveImg.style.animation = 'none';
+                inactiveImg.style.animationDuration = '';
+                void inactiveImg.offsetWidth; // kényszerített reflow a reset érvényesítéséhez
+
                 inactiveImg.onload = function () {
                     if (fallback) fallback.style.display = 'none';
 
+                    inactiveImg.style.animation = '';
+                    if (ZOOM_ENABLED) {
+                        inactiveImg.style.animationDuration = ZOOM_DURATION_MS + 'ms';
+                    }
                     inactiveImg.classList.add('active');
-                    activeImg.classList.remove('active');
+
+                    // Egy kereten belül adjuk hozzá, hogy a böngésző biztosan
+                    // az alap (scale 1) állapotból induljon el a zoommal.
+                    requestAnimationFrame(function () {
+                        if (ZOOM_ENABLED) inactiveImg.classList.add('zooming');
+                    });
+
+                    activeImg.classList.remove('active', 'zooming');
 
                     const tmp = activeImg;
                     activeImg = inactiveImg;
