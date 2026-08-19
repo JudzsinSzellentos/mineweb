@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ügyintézés - Minecity</title>
     <style>
-        /* Win10 Metro / Fluent beütésű, de gyengéd stílus */
-        * {
-            box-sizing: border-box;
-        }
-
+    /* Win10 Metro / Fluent beütésű, de gyengéd stílus */
         body {
             font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background-color: #f4f7f6;
@@ -17,187 +13,33 @@
             margin: 0;
         }
 
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        /* ===== Fejléc ===== */
-        .header {
-            position: sticky;
-            top: 0;
-            z-index: 1050;
+        .navbar {
+            z-index: 1050;      /* mindig a panoráma rétegei fölött legyen */
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .logo {
+        .navbar-brand {
             font-weight: 300;
             letter-spacing: 2px;
             font-size: 1.5rem;
-            color: #5c80a1;
+            color: #5c80a1 !important;
         }
 
-        .back-btn {
+        .nav-link {
             font-weight: 500;
-            color: #5a7387;
-            background: #f0f4f8;
-            border: 1px solid rgba(92, 128, 161, 0.2);
-            border-radius: 6px;
-            padding: 0.5rem 1rem;
-            cursor: pointer;
+            color: #5a7387 !important;
             transition: all 0.2s ease;
+            border-bottom: 2px solid transparent;
         }
 
-        .back-btn:hover {
-            color: #2b4c68;
-            background-color: #e4ecf3;
-            border-color: #5c80a1;
+        .nav-link:hover {
+            color: #2b4c68 !important;
+            background-color: #f0f4f8;
+            border-bottom: 2px solid #5c80a1;
         }
 
-        /* ===== Fő tartalom ===== */
-        .main-content {
-            padding: 2rem 0 3rem;
-        }
-
-        .page-header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .page-title {
-            font-weight: 300;
-            font-size: 2.25rem;
-            color: #2b4c68;
-            margin: 0 0 0.5rem;
-        }
-
-        .page-subtitle {
-            font-weight: 400;
-            color: #4d6270;
-            margin: 0 0 1.5rem;
-        }
-
-        .search-bar {
-            display: flex;
-            max-width: 520px;
-            margin: 0 auto;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .search-input {
-            flex: 1;
-            border: 1px solid #dde4e9;
-            border-right: none;
-            padding: 0.75rem 1rem;
-            font-size: 1rem;
-            outline: none;
-            font-family: inherit;
-        }
-
-        .search-input:focus {
-            border-color: #5c80a1;
-        }
-
-        .search-btn {
-            border: none;
-            background-color: #5c80a1;
-            color: #fff;
-            padding: 0 1.25rem;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: background-color 0.2s ease;
-        }
-
-        .search-btn:hover {
-            background-color: #2b4c68;
-        }
-
-        /* ===== Sürgős ügyek ===== */
-        .urgent-services {
-            background-color: #fdf0e6;
-            border: 1px solid #e8c2a0;
-            border-left: 4px solid #c08e7b;
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .urgent-services h3 {
-            margin: 0 0 1rem;
-            color: #8a4620;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .urgent-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .urgent-link {
-            background-color: #ffffff;
-            border: 1px solid #dfa77e;
-            color: #8a4620;
-            border-radius: 6px;
-            padding: 0.6rem 1rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.15s ease;
-        }
-
-        .urgent-link:hover {
-            background-color: #c08e7b;
-            border-color: #c08e7b;
-            color: #ffffff;
-        }
-
-        /* ===== Kategória rács ===== */
-        .categories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .category-card {
-            display: flex;
-            flex-direction: column;
-            background-color: #ffffff;
-            border: 1px solid #dde5ea;
-            border-top: 4px solid #799bbb;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(43, 76, 104, 0.08);
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.2s ease, transform 0.2s ease;
-        }
-
-        .category-card:hover {
-            box-shadow: 0 8px 22px rgba(43, 76, 104, 0.14);
-            transform: translateY(-2px);
-        }
-
-        /* Muted "tile" paletta visszahozva akcens csíkként és ikon-háttérként */
         .categories-grid .category-card:nth-of-type(1) { border-top-color: #799bbb; }
         .categories-grid .category-card:nth-of-type(2) { border-top-color: #c08e7b; }
         .categories-grid .category-card:nth-of-type(3) { border-top-color: #849f71; }
@@ -225,156 +67,7 @@
         .categories-grid .category-card:nth-of-type(6) .category-action-btn { border-color: #5c6b73; color: #3d4a51; }
         .categories-grid .category-card:nth-of-type(6) .category-action-btn:hover { background-color: #5c6b73; color: #fff; }
 
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 1px solid #eef1f3;
-        }
-
-        .category-icon {
-            font-size: 1.6rem;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #eef4f9;
-            border-radius: 8px;
-            flex-shrink: 0;
-        }
-
-        .category-title {
-            font-weight: 500;
-            font-size: 1.05rem;
-            color: #2b4c68;
-        }
-
-        .service-links {
-            list-style: none;
-            margin: 0 0 1rem;
-            padding: 0;
-            flex: 1;
-        }
-
-        .service-link {
-            border-bottom: 1px solid #f4f6f7;
-        }
-
-        .service-link:last-child {
-            border-bottom: none;
-        }
-
-        .service-link a {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.55rem 0.25rem;
-            color: #38474f;
-            font-size: 0.92rem;
-            font-weight: 500;
-            border-radius: 6px;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .service-link a:hover {
-            background-color: #eef3f7;
-            color: #1f3a52;
-        }
-
-        .status-indicator {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .status-online {
-            background-color: #849f71;
-        }
-
-        .status-busy {
-            background-color: #c08e7b;
-        }
-
-        .category-action-btn {
-            display: inline-block;
-            text-align: center;
-            margin-top: auto;
-            padding: 0.6rem 1rem;
-            border: 1px solid #5c80a1;
-            color: #5c80a1;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .category-action-btn:hover {
-            background-color: #5c80a1;
-            color: #ffffff;
-        }
-
-        /* ===== Segítség szekció ===== */
-        .help-section {
-            text-align: center;
-            background-color: #e6eef5;
-            border: 1px solid #c9d9e5;
-            border-radius: 10px;
-            padding: 2rem 1.5rem;
-        }
-
-        .help-section h3 {
-            margin: 0 0 0.5rem;
-            color: #1f3a52;
-            font-weight: 600;
-        }
-
-        .help-section p {
-            margin: 0 0 1.25rem;
-            color: #445a68;
-        }
-
-        .help-contacts {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-        }
-
-        .help-contact {
-            background-color: #ffffff;
-            border: 1px solid #d7e2ea;
-            color: #2b4c68;
-            border-radius: 6px;
-            padding: 0.6rem 1.1rem;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s ease;
-        }
-
-        .help-contact:hover {
-            background-color: #5c80a1;
-            border-color: #5c80a1;
-            color: #ffffff;
-        }
-
-        /* ===== Reszponzivitás ===== */
-        @media (max-width: 600px) {
-            .header-content {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .page-title {
-                font-size: 1.75rem;
-            }
-        }
-
-        /* Metro csempe stílusok - jelenleg nincs a HTML-ben felhasználva,
-           de megtartva későbbi (pl. főoldali) felhasználásra */
+        /* Metro Csempék (Tiles) */
         .metro-tile {
             height: 100%;
             min-height: 220px;
@@ -388,12 +81,12 @@
             overflow: hidden;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
         .metro-tile:hover {
             transform: scale(0.98);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         .metro-tile .bi {
