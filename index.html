@@ -20,6 +20,8 @@
         }
 
         .navbar {
+            position: relative; /* NEM sticky/fixed: a görgetéssel együtt halad, "lefelé" tűnik el */
+            z-index: 1050;      /* mindig a panoráma rétegei fölött legyen, ha mégis érintkeznének */
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
@@ -51,6 +53,7 @@
         =================================================================== */
         .hero-panorama {
             position: relative;
+            z-index: 0; /* saját rétegződés, sose kerülhet a navbar (z-index: 1050) fölé */
             width: 100vw;
             margin-left: calc(-50vw + 50%);
             height: min(72vh, 780px);
@@ -229,7 +232,7 @@
 <body>
 
     <!-- Navigáció (Bootstrap Navbar) -->
-    <nav class="navbar navbar-expand-lg sticky-top px-3">
+    <nav class="navbar navbar-expand-lg px-3">
         <div class="container">
             <a class="navbar-brand" href="#">MINECITY</a>
             <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
