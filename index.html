@@ -56,8 +56,8 @@
             width: 100vw;
             margin-left: calc(-50vw + 50%);
             margin-top: 1.75rem; /* üres hely a sticky navbar alatt, hogy sose érjenek össze */
-            height: min(72vh, 780px);
-            min-height: 420px;
+            aspect-ratio: 1920 / 1006; /* a panoráma-képek natív arányához kötve */
+            max-height: 780px; /* nagy kijelzőn ne nőjön túlzottan magasra */
             overflow: hidden;
             background-color: #c9d6df;
         }
@@ -102,7 +102,6 @@
             content: "";
             position: absolute;
             inset: 0;
-            aspect-ratio: 1920 / 1006;
             background: linear-gradient(180deg,
                 rgba(20, 32, 43, 0.18) 0%,
                 rgba(20, 32, 43, 0.15) 35%,
