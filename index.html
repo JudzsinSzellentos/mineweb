@@ -13,13 +13,12 @@
     <style>
         /* Win10 Metro / Fluent beütésű, de gyengéd stílus */
         body {
-            /* Segoe UI a hivatalos Windows betűtípus */
             font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: #f4f7f6; /* Nagyon halvány, nyugtató szürkés-zöldes-kék */
+            background-color: #f4f7f6;
             color: #333;
+            margin: 0;
         }
 
-        /* Navigáció Metro stílusban: letisztult, szögletes */
         .navbar {
             background-color: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(8px);
@@ -46,28 +45,128 @@
             border-bottom: 2px solid #5c80a1;
         }
 
-        /* Hero szekció - pragmatikus és letisztult */
-        .hero-section {
-            background: linear-gradient(120deg, #dce8ec 0%, #eef2f3 100%);
-            border-radius: 0; /* Szándékosan szögletes a Metro nyelv miatt */
-            border-left: 5px solid #5c80a1;
+        /* ===================================================================
+           HERO PANORÁMA – teljes szélességű, nagy vizuális súlyú megoldás
+           A panoráma most a lap "arca": edge-to-edge, magas, szöveg ráúsztatva.
+        =================================================================== */
+        .hero-panorama {
+            position: relative;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            height: min(72vh, 780px);
+            min-height: 420px;
+            overflow: hidden;
+            background-color: #c9d6df;
         }
 
-        .hero-title {
+        .hero-panorama img.panorama-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.1s ease-in-out, transform 8s ease-out;
+            transform: scale(1.02);
+        }
+
+        .hero-panorama img.panorama-img.active {
+            opacity: 1;
+            transform: scale(1.08);
+        }
+
+        /* Sötétítő átmenet, hogy a szöveg mindig olvasható maradjon a képen */
+        .hero-panorama::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(20, 32, 43, 0.18) 0%,
+                rgba(20, 32, 43, 0.15) 35%,
+                rgba(20, 32, 43, 0.65) 82%,
+                rgba(20, 32, 43, 0.82) 100%);
+            pointer-events: none;
+        }
+
+        .hero-panorama-fallback {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #5a7387;
             font-weight: 300;
-            color: #2c3e50;
+            font-size: 1.2rem;
+            z-index: 0;
+        }
+
+        .hero-panorama-content {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+            padding: 3rem 0 3.5rem 0;
+            color: #fff;
+        }
+
+        .hero-panorama-eyebrow {
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #cfe0ea;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-panorama-content h1 {
+            font-weight: 300;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            text-shadow: 0 2px 18px rgba(0,0,0,0.35);
+        }
+
+        .hero-panorama-content p {
+            max-width: 620px;
+            font-weight: 300;
+            font-size: 1.05rem;
+            color: #eef2f5;
+        }
+
+        /* Kis "dot" navigáció a panoráma alján, hogy érezhető legyen a galéria jelleg */
+        .hero-panorama-dots {
+            position: absolute;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 2;
+            display: flex;
+            gap: 6px;
+        }
+
+        .hero-panorama-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.45);
+        }
+
+        .hero-panorama-dots span.active {
+            background: #ffffff;
+            width: 18px;
+            border-radius: 4px;
+            transition: width 0.3s ease;
         }
 
         /* Metro Csempék (Tiles) */
         .metro-tile {
             height: 100%;
-            min-height: 220px; /* Garantálja, hogy mindig legyen elég hely az ikonnak és a szövegnek */
+            min-height: 220px;
             padding: 1.5rem;
             color: white;
             text-decoration: none;
             display: flex;
             flex-direction: column;
-            justify-content: space-between; /* <-- EZ A KULCS: Ikont a tetejére, szöveget az aljára tolja */
+            justify-content: space-between;
             position: relative;
             overflow: hidden;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -75,7 +174,6 @@
             border: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* Win10 szerű "kattintás/hover" effekt */
         .metro-tile:hover {
             transform: scale(0.98);
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -84,8 +182,8 @@
         .metro-tile .bi {
             font-size: 2.5rem;
             opacity: 0.8;
-            align-self: flex-start; /* Balra igazítja az ikont */
-            margin-bottom: 1rem; /* Kötelező védőtávolság az ikon és a szöveg között */
+            align-self: flex-start;
+            margin-bottom: 1rem;
         }
 
         .metro-tile h3 {
@@ -101,45 +199,12 @@
             font-weight: 300;
         }
 
-        /* Gyengéd, pasztelles csempe színek (Soft Metro) */
         .tile-blue { background-color: #799bbb; }
         .tile-teal { background-color: #6c9a96; }
         .tile-purple { background-color: #9287a3; }
         .tile-orange { background-color: #c08e7b; }
         .tile-green { background-color: #849f71; }
         .tile-dark { background-color: #5c6b73; }
-
-        /* Kép helyőrző / dinamikus panoráma konténer */
-        .city-placeholder-img {
-            position: relative;
-            background-color: #c9d6df;
-            width: 100%;
-            aspect-ratio: 1920 / 1006; /* A panorámaképek pontos arányához igazítva */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #5a7387;
-            font-weight: 300;
-            font-size: 1.2rem;
-            border: 1px solid #bccad6;
-            overflow: hidden;
-        }
-
-        .city-placeholder-img img.panorama-img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 0.8s ease-in-out;
-        }
-
-        .city-placeholder-img img.panorama-img.active {
-            opacity: 1;
-        }
-
     </style>
 </head>
 <body>
@@ -148,7 +213,7 @@
     <nav class="navbar navbar-expand-lg sticky-top px-3">
         <div class="container">
             <a class="navbar-brand" href="#">MINECITY</a>
-            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -164,37 +229,32 @@
         </div>
     </nav>
 
+    <!-- HERO PANORÁMA: teljes szélességű, nagy magasságú, szöveg ráúsztatva -->
+    <section class="hero-panorama" id="panoramaContainer">
+        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgA">
+        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgB">
+        <div class="hero-panorama-fallback" id="panoramaFallback">
+            <i class="bi bi-buildings" style="font-size: 3.5rem;"></i>
+            <span class="mt-2">Digitális Panoráma betöltése…</span>
+        </div>
+
+        <div class="hero-panorama-dots" id="panoramaDots"></div>
+
+        <div class="hero-panorama-content container">
+            <div class="hero-panorama-eyebrow">Minecity · Élő Panoráma</div>
+            <h1>Üdvözöljük Minecity-ben!</h1>
+            <p class="lead">A digitális jövő városa. Pragmatikus megoldások, kényelmes élet, minden egy helyen, azonnal elérhetően.</p>
+            <a href="#szolgaltatasok" class="btn btn-light rounded-0 mt-2 px-4">Szolgáltatások felfedezése</a>
+        </div>
+    </section>
+
     <main class="container py-5">
 
-        <!-- Hero Szekció -->
-        <section class="hero-section p-5 mb-5 shadow-sm">
-            <div class="row align-items-center">
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h1 class="hero-title display-5 mb-3">Üdvözöljük Minecity-ben!</h1>
-                    <p class="lead text-muted">A digitális jövő városa. Pragmatikus megoldások, kényelmes élet, minden egy helyen, azonnal elérhetően.</p>
-                    <a href="#szolgaltatasok" class="btn btn-outline-secondary rounded-0 mt-3 px-4">Szolgáltatások felfedezése</a>
-                </div>
-                <div class="col-lg-6">
-                    <div class="city-placeholder-img shadow-sm" id="panoramaContainer">
-                        <!-- A két kép elem, amik között keresztfade animációval váltunk -->
-                        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgA">
-                        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgB">
-                        <div class="text-center" id="panoramaFallback">
-                            <i class="bi bi-buildings" style="font-size: 3rem;"></i><br>
-                            Digitális Panoráma
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Szolgáltatások (Metro Csempe Grid) -->
-        <!-- Aszimmetrikus elrendezés: col-md-8 (széles), col-md-4 (négyzetes) -->
         <section id="szolgaltatasok">
             <h2 class="font-weight-light mb-4 text-secondary">Start / Szolgáltatások</h2>
             <div class="row g-3">
 
-                <!-- Széles csempe -->
                 <div class="col-12 col-md-8">
                     <div class="metro-tile tile-blue shadow-sm">
                         <i class="bi bi-map"></i>
@@ -205,7 +265,6 @@
                     </div>
                 </div>
 
-                <!-- Négyzetes csempe -->
                 <div class="col-12 col-md-4">
                     <div class="metro-tile tile-teal shadow-sm">
                         <i class="bi bi-phone"></i>
@@ -216,18 +275,16 @@
                     </div>
                 </div>
 
-                <!-- Négyzetes csempe -->
                 <div class="col-12 col-md-4" id="bank">
                     <div class="metro-tile tile-purple shadow-sm">
                         <i class="bi bi-bank"></i>
                         <div>
                             <h3>Digitális Bank</h3>
-                            <p>Számlák kezelése és átutalások. (Írd nekem azt, hogy "terhes csivava", és kapsz egy kis pénzt.)</p>
+                            <p>Számlák kezelése és átutalások.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Széles csempe -->
                 <div class="col-12 col-md-8">
                     <div class="metro-tile tile-dark shadow-sm">
                         <i class="bi bi-bank2"></i>
@@ -238,7 +295,6 @@
                     </div>
                 </div>
 
-                <!-- Fél-széles csempe -->
                 <div class="col-12 col-md-6">
                     <div class="metro-tile tile-green shadow-sm">
                         <i class="bi bi-bus-front"></i>
@@ -249,7 +305,6 @@
                     </div>
                 </div>
 
-                <!-- Fél-széles csempe -->
                 <div class="col-12 col-md-6">
                     <div class="metro-tile tile-orange shadow-sm">
                         <i class="bi bi-ticket-perforated"></i>
@@ -267,11 +322,11 @@
     <!-- Letisztult Footer -->
     <footer class="bg-dark text-light text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0 text-white-50"><small>&copy; 2025 Minecity - A digitális város jövője | Minden jog fenntartva</small></p>
+            <p class="mb-0 text-white-50"><small>&copy; 2026 Minecity - A digitális város jövője | Minden jog fenntartva</small></p>
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle (Tartalmazza a Poppert a legördülő menükhöz) -->
+    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Gördülékeny görgetés -->
@@ -295,11 +350,27 @@
         (function () {
             const MIN_INDEX = 1;
             const MAX_INDEX = 13;
-            const CHANGE_INTERVAL_MS = 10000; // 10 másodpercenként vált kép
+            const CHANGE_INTERVAL_MS = 10000;
 
             const imgA = document.getElementById('panoramaImgA');
             const imgB = document.getElementById('panoramaImgB');
             const fallback = document.getElementById('panoramaFallback');
+            const dotsContainer = document.getElementById('panoramaDots');
+
+            // Dot indikátorok legyártása (csak vizuális, nem valós index-hű, hiszen véletlenszerű a sorrend)
+            const DOT_COUNT = 5;
+            for (let i = 0; i < DOT_COUNT; i++) {
+                const dot = document.createElement('span');
+                if (i === 0) dot.classList.add('active');
+                dotsContainer.appendChild(dot);
+            }
+            let dotCursor = 0;
+            function advanceDots() {
+                const dots = dotsContainer.querySelectorAll('span');
+                dots[dotCursor].classList.remove('active');
+                dotCursor = (dotCursor + 1) % DOT_COUNT;
+                dots[dotCursor].classList.add('active');
+            }
 
             let activeImg = imgA;
             let inactiveImg = imgB;
@@ -307,7 +378,6 @@
 
             function randomIndex() {
                 let idx;
-                // Ne ismételje kétszer egymás után ugyanazt a képet, ha van más választás
                 do {
                     idx = Math.floor(Math.random() * (MAX_INDEX - MIN_INDEX + 1)) + MIN_INDEX;
                 } while (idx === lastIndex && MAX_INDEX > MIN_INDEX);
@@ -320,16 +390,16 @@
                 const src = '/panorama/panorama' + idx + '.png';
 
                 inactiveImg.onload = function () {
-                    // Csak akkor tüntetjük el a helyőrzőt, ha sikerült betölteni legalább egy képet
                     if (fallback) fallback.style.display = 'none';
 
                     inactiveImg.classList.add('active');
                     activeImg.classList.remove('active');
 
-                    // Szerepcsere a következő váltáshoz
                     const tmp = activeImg;
                     activeImg = inactiveImg;
                     inactiveImg = tmp;
+
+                    advanceDots();
                 };
 
                 inactiveImg.onerror = function () {
@@ -339,7 +409,6 @@
                 inactiveImg.src = src;
             }
 
-            // Első kép azonnal, majd folyamatos, véletlenszerű váltás
             showNextPanorama();
             setInterval(showNextPanorama, CHANGE_INTERVAL_MS);
         })();
