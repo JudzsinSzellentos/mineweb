@@ -109,8 +109,9 @@
         .tile-green { background-color: #849f71; }
         .tile-dark { background-color: #5c6b73; }
 
-        /* Kép helyőrző */
+        /* Kép helyőrző / dinamikus panoráma konténer */
         .city-placeholder-img {
+            position: relative;
             background-color: #c9d6df;
             height: 300px;
             display: flex;
@@ -120,6 +121,22 @@
             font-weight: 300;
             font-size: 1.2rem;
             border: 1px solid #bccad6;
+            overflow: hidden;
+        }
+
+        .city-placeholder-img img.panorama-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .city-placeholder-img img.panorama-img.active {
+            opacity: 1;
         }
 
     </style>
@@ -157,8 +174,11 @@
                     <a href="#szolgaltatasok" class="btn btn-outline-secondary rounded-0 mt-3 px-4">Szolgáltatások felfedezése</a>
                 </div>
                 <div class="col-lg-6">
-                    <div class="city-placeholder-img shadow-sm">
-                        <div class="text-center">
+                    <div class="city-placeholder-img shadow-sm" id="panoramaContainer">
+                        <!-- A két kép elem, amik között keresztfade animációval váltunk -->
+                        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgA">
+                        <img src="" alt="Minecity panoráma" class="panorama-img" id="panoramaImgB">
+                        <div class="text-center" id="panoramaFallback">
                             <i class="bi bi-buildings" style="font-size: 3rem;"></i><br>
                             Digitális Panoráma
                         </div>
@@ -267,6 +287,61 @@
                 }
             });
         });
+    </script>
+
+    <!-- Dinamikusan, véletlenszerűen váltakozó panoráma kép (panorama1.png - panorama13.png) -->
+    <script>
+        (function () {
+            const MIN_INDEX = 1;
+            const MAX_INDEX = 13;
+            const CHANGE_INTERVAL_MS = 10000; // 10 másodpercenként vált kép
+
+            const imgA = document.getElementById('panoramaImgA');
+            const imgB = document.getElementById('panoramaImgB');
+            const fallback = document.getElementById('panoramaFallback');
+
+            let activeImg = imgA;
+            let inactiveImg = imgB;
+            let lastIndex = null;
+
+            function randomIndex() {
+                let idx;
+                // Ne ismételje kétszer egymás után ugyanazt a képet, ha van más választás
+                do {
+                    idx = Math.floor(Math.random() * (MAX_INDEX - MIN_INDEX + 1)) + MIN_INDEX;
+                } while (idx === lastIndex && MAX_INDEX > MIN_INDEX);
+                lastIndex = idx;
+                return idx;
+            }
+
+            function showNextPanorama() {
+                const idx = randomIndex();
+                const src = '/panorama/panorama' + idx + '.png';
+
+                inactiveImg.onload = function () {
+                    // Csak akkor tüntetjük el a helyőrzőt, ha sikerült betölteni legalább egy képet
+                    if (fallback) fallback.style.display = 'none';
+
+                    inactiveImg.classList.add('active');
+                    activeImg.classList.remove('active');
+
+                    // Szerepcsere a következő váltáshoz
+                    const tmp = activeImg;
+                    activeImg = inactiveImg;
+                    inactiveImg = tmp;
+                };
+
+                inactiveImg.onerror = function () {
+                    console.warn('Nem sikerült betölteni a képet: ' + src);
+                };
+
+                inactiveImg.src = src;
+            }
+
+            // Első kép azonnal, majd folyamatos, véletlenszerű váltás
+            showNextPanorama();
+            setInterval(showNextPanorama, CHANGE_INTERVAL_MS);
+        })();
     </script>
 </body>
 </html>
