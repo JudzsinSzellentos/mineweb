@@ -263,9 +263,9 @@
         <div class="hero-panorama-dots" id="panoramaDots"></div>
 
         <div class="hero-panorama-content container">
-            <div class="hero-panorama-eyebrow">Minecity · Élő Panoráma</div>
-            <h1>Üdvözöljük Minecity-ben!</h1>
-            <p class="lead">A digitális jövő városa. Pragmatikus megoldások, kényelmes élet, minden egy helyen, azonnal elérhetően.</p>
+            <div class="hero-panorama-eyebrow">Minecity · utcaképek</div>
+            <h1>Üdvözöl Minecity!</h1>
+            <p class="lead">Egy kiváló Minecraft RP szerver, óriási, immerzív mappal.</p>
             <a href="#szolgaltatasok" class="btn btn-light rounded-0 mt-2 px-4">Szolgáltatások felfedezése</a>
         </div>
     </section>
@@ -274,15 +274,15 @@
 
         <!-- Szolgáltatások (Metro Csempe Grid) -->
         <section id="szolgaltatasok">
-            <h2 class="font-weight-light mb-4 text-secondary">Start / Szolgáltatások</h2>
+            <h2 class="font-weight-light mb-4 text-secondary">Lényeges dolgok, amik elősegítik a beleélést.</h2>
             <div class="row g-3">
 
                 <div class="col-12 col-md-8">
                     <div class="metro-tile tile-blue shadow-sm">
                         <i class="bi bi-map"></i>
                         <div>
-                            <h3>Interaktív Térkép</h3>
-                            <p>Fedezze fel városunk minden zugát részletes, valós idejű térképünkkel. GPS navigáció, helyszínek és útvonaltervezés a digitális térben.</p>
+                            <h3>Térkép</h3>
+                            <p>Van minimap opció, valamint telefon GPS. Ezen túl az MKK oldalán, és az in-game navigator is segít körbejutni.</p>
                         </div>
                     </div>
                 </div>
@@ -291,8 +291,8 @@
                     <div class="metro-tile tile-teal shadow-sm">
                         <i class="bi bi-phone"></i>
                         <div>
-                            <h3>Mobil App</h3>
-                            <p>Töltse le hivatalos mobilappunkat, és intézze ügyeit útközben is.</p>
+                            <h3>In-game telefon</h3>
+                            <p>Segít, hogy beleéld magad. van néhány féle social media, és SMS, kamera, és idővel hívások is lesznek.</p>
                         </div>
                     </div>
                 </div>
@@ -301,8 +301,8 @@
                     <div class="metro-tile tile-purple shadow-sm">
                         <i class="bi bi-bank"></i>
                         <div>
-                            <h3>Digitális Bank</h3>
-                            <p>Számlák kezelése és átutalások.</p>
+                            <h3>Bank, pénz</h3>
+                            <p>Munkahelyek, adó, és más realisztikus rendszer. Persze nem fájdalmas módon.</p>
                         </div>
                     </div>
                 </div>
@@ -312,7 +312,7 @@
                         <i class="bi bi-bank2"></i>
                         <div>
                             <h3>Önkormányzat & E-ügyintézés</h3>
-                            <p>Online ügyintézés, dokumentumok, bejelentések és hivatalos információk elérése egyszerűen. Felejtse el a sorban állást!</p>
+                            <p>Online ügyintézés, dokumentumok, bejelentések és hivatalos információk elérése egyszerűen. Az ügyintézés alatt minden mást elérhetsz!</p>
                         </div>
                     </div>
                 </div>
@@ -322,7 +322,7 @@
                         <i class="bi bi-bus-front"></i>
                         <div>
                             <h3>MKK Közlekedés</h3>
-                            <p>Valós idejű menetrend információk, jegyváltás és közlekedési tervezés a város minden pontján, másodpercre pontosan.</p>
+                            <p>Megbízható vasút, gyakran járó villamosok, és ingyenes ám mégis megbízható közösségi közlekedés.</p>
                         </div>
                     </div>
                 </div>
@@ -332,7 +332,7 @@
                         <i class="bi bi-ticket-perforated"></i>
                         <div>
                             <h3>Kultúra & Szórakozás</h3>
-                            <p>Események, koncertek, színházi előadások és kulturális programok egy helyen, integrált jegyvásárlással.</p>
+                            <p>Számtalan befogadó közterület, ahol mindig van éjszakai élet. Ja, még ez sem elég? Irány a Keronáris Park, a legnagyobb szabadtéri koncert-, és szórakozóhely!</p>
                         </div>
                     </div>
                 </div>
@@ -344,7 +344,7 @@
     <!-- Letisztult Footer -->
     <footer class="bg-dark text-light text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0 text-white-50"><small>&copy; 2026 Minecity - A digitális város jövője | Minden jog fenntartva | Panorama 14 & 15 szerkesztése Soem (discord: @someonefromsomeplanet) munkája volt.</small></p>
+            <p class="mb-0 text-white-50"><small>&copy; 2026 JudzsinSzellentos | <a href="https://github.com/JudzsinSzellentos/mineweb/blob/main/license.md"> Licensz </a> | <a href="https://github.com/JudzsinSzellentos/mineweb/blob/main/panorama/credits.txt"> Panoráma képek creditjei </a>| A panoráma képek a modpack nehéz verzióján, specifikus kamerabeallításokkal, és a  <a href="https://modrinth.com/shader/noble"> Noble Shaders </a> felhasználásával készültek. Klienseken nem várható ilyen minőség.</small></p>
         </div>
     </footer>
 
@@ -378,7 +378,7 @@
             const ZOOM_ENABLED = true;
             // A zoom kicsit tovább tartson, mint a váltási időköz, hogy sose érjen
             // "hirtelen" a végére, mielőtt a kép amúgy is elhalványul.
-            const ZOOM_DURATION_MS = CHANGE_INTERVAL_MS * 1.4;
+            const ZOOM_DURATION_MS = CHANGE_INTERVAL_MS * 1.2;
 
             const imgA = document.getElementById('panoramaImgA');
             const imgB = document.getElementById('panoramaImgB');
