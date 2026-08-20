@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ügyintézés - Minecity</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ügyintézés</title>
+
+<!-- Bootstrap grid/utilities a meglévő osztálynevekhez (navbar, nav-link, stb.) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons a .bi ikonosztályokhoz -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+
+<style>
     /* Win10 Metro / Fluent beütésű, de gyengéd stílus */
         body {
             font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -84,11 +90,6 @@
             border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .metro-tile:hover {
-            transform: scale(0.98);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
         .metro-tile .bi {
             font-size: 2.5rem;
             opacity: 0.8;
@@ -115,355 +116,160 @@
         .tile-orange { background-color: #c08e7b; }
         .tile-green { background-color: #849f71; }
         .tile-dark { background-color: #5c6b73; }
+
+        /* --- Kiegészítés az ügyintézés oldalhoz --- */
+
+        .page-header {
+            padding: 2.5rem 0 1.5rem;
+        }
+
+        .page-header h1 {
+            font-weight: 300;
+            font-size: 2rem;
+            color: #2b4c68;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-header p {
+            color: #6b7c86;
+            font-weight: 300;
+            margin: 0;
+        }
+
+        /* Vissza gomb - visszafogott, a nav-link stílushoz igazítva */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: transparent;
+            border: none;
+            color: #5a7387;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            color: #2b4c68;
+            background-color: #f0f4f8;
+        }
+
+        .back-btn .bi {
+            font-size: 1rem;
+        }
+
+        footer.site-footer {
+            padding: 2rem 0;
+            text-align: center;
+            color: #8a97a0;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        @media (max-width: 767.98px) {
+            .metro-tile { min-height: 180px; }
+        }
     </style>
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">🏛️ MINECITY ÜGYINTÉZÉS</div>
-                <button class="back-btn" onclick="goBack()">⬅️ Vissza a főoldalra</button>
-            </div>
+
+<!-- Navigáció -->
+<nav class="navbar navbar-expand-md sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand" href="#">ÜGYINTÉZÉS</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Kezdőlap</a></li>
+            </ul>
         </div>
-    </header>
+    </div>
+</nav>
 
-    <main class="main-content">
-        <div class="container">
-            <div class="page-header">
-                <h1 class="page-title">Online Ügyintézés</h1>
-                <p class="page-subtitle">Intézze ügyeit kényelmesen otthonról</p>
+<div class="container">
 
-                <div class="search-bar">
-                    <input type="text" class="search-input" placeholder="Keresés az ügytípusok között..." id="searchInput">
-                    <button class="search-btn">🔍</button>
+    <!-- Fejléc -->
+    <div class="page-header">
+        <h1>Ügyintézési bigyók.</h1>
+        <p>Keresd meg mi kell.</p>
+    </div>
+
+    <!-- Metro csempék -->
+    <div class="row g-3 pb-5">
+
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-blue">
+                <i class="bi bi-file-earmark-text"></i>
+                <div>
+                    <h3>Dokumentumok</h3>
+                    <p>Kérelmek, igazolások és feltöltött iratok</p>
                 </div>
-            </div>
-
-            <!-- Szolgáltatási kategóriák -->
-            <div class="categories-grid">
-                <!-- Személyügyi szolgáltatások -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">👤</div>
-                        <div class="category-title">Személyügyi szolgáltatások</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Személyigazolvány igénylése/pótlása')">
-                                <span class="status-indicator status-online"></span>
-                                Személyigazolvány igénylése/pótlása
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Útlevél igénylése')">
-                                <span class="status-indicator status-online"></span>
-                                Útlevél igénylése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Lakcímbejelentés/lakcímváltozás')">
-                                <span class="status-indicator status-online"></span>
-                                Lakcímbejelentés/lakcímváltozás
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Vezetői engedély ügyei')">
-                                <span class="status-indicator status-busy"></span>
-                                Vezetői engedély ügyei
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Anyakönyvi kivonatok')">
-                                <span class="status-indicator status-online"></span>
-                                Anyakönyvi kivonatok
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden személyügyi ügy ➡️</a>
-                </div>
-
-                <!-- Ingatlan és építésügy -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">🏠</div>
-                        <div class="category-title">Ingatlan és építésügy</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="ugyintezes-ingatlan.html" onclick="openService('Építési engedély kérése')">
-                                <span class="status-indicator status-online"></span>
-                                Építési engedély kérése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="ugyintezes-ingatlan.html" onclick="openService('Használatbavételi engedély')">
-                                <span class="status-indicator status-online"></span>
-                                Használatbavételi engedély
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="ugyintezes-ingatlan.html" onclick="openService('Telekalakítási engedély')">
-                                <span class="status-indicator status-busy"></span>
-                                Telekalakítási engedély
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="ugyintezes-ingatlan.html" onclick="openService('Ingatlan-nyilvántartási ügyek')">
-                                <span class="status-indicator status-online"></span>
-                                Ingatlan-nyilvántartási ügyek
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="ugyintezes-ingatlan.html" onclick="openService('Építményadó bevalása')">
-                                <span class="status-indicator status-online"></span>
-                                Építményadó bevalása
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden ingatlanügy ➡️</a>
-                </div>
-
-                <!-- Adó és pénzügyek -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">💰</div>
-                        <div class="category-title">Adó és pénzügyek</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Helyi adók befizetése')">
-                                <span class="status-indicator status-online"></span>
-                                Helyi adók befizetése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Adóigazolás kérése')">
-                                <span class="status-indicator status-online"></span>
-                                Adóigazolás kérése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Részletfizetési kérelem')">
-                                <span class="status-indicator status-online"></span>
-                                Részletfizetési kérelem
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Gépjárműadó ügyei')">
-                                <span class="status-indicator status-online"></span>
-                                Gépjárműadó ügyei
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Idegenforgalmi adó')">
-                                <span class="status-indicator status-busy"></span>
-                                Idegenforgalmi adó
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden adóügy ➡️</a>
-                </div>
-
-                <!-- Szociális szolgáltatások -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">🤝</div>
-                        <div class="category-title">Szociális szolgáltatások</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Szociális segély igénylése')">
-                                <span class="status-indicator status-online"></span>
-                                Szociális segély igénylése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Lakhatási támogatás')">
-                                <span class="status-indicator status-online"></span>
-                                Lakhatási támogatás
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Gyermekek étkeztetése')">
-                                <span class="status-indicator status-online"></span>
-                                Gyermekek étkeztetése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Bursa Hungarica ösztöndíj')">
-                                <span class="status-indicator status-busy"></span>
-                                Bursa Hungarica ösztöndíj
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Családsegítő szolgálat')">
-                                <span class="status-indicator status-online"></span>
-                                Családsegítő szolgálat
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden szociális ügy ➡️</a>
-                </div>
-
-                <!-- Közlekedés és parkolás -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">🚗</div>
-                        <div class="category-title">Közlekedés és parkolás</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Parkolási engedély')">
-                                <span class="status-indicator status-online"></span>
-                                Parkolási engedély
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Közterület-használati engedély')">
-                                <span class="status-indicator status-online"></span>
-                                Közterület-használati engedély
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Útlezárás bejelentése')">
-                                <span class="status-indicator status-online"></span>
-                                Útlezárás bejelentése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Közúti hibák bejelentése')">
-                                <span class="status-indicator status-online"></span>
-                                Közúti hibák bejelentése
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Taxi engedélyek')">
-                                <span class="status-indicator status-online"></span>
-                                Taxi engedélyek
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden közlekedési ügy ➡️</a>
-                </div>
-
-                <!-- Vállalkozás és engedélyek -->
-                <div class="category-card">
-                    <div class="category-header">
-                        <div class="category-icon">🏢</div>
-                        <div class="category-title">Vállalkozás és engedélyek</div>
-                    </div>
-                    <ul class="service-links">
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Vállalkozói igazolvány')">
-                                <span class="status-indicator status-online"></span>
-                                Vállalkozói igazolvány
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Üzletnyitási engedély')">
-                                <span class="status-indicator status-online"></span>
-                                Üzletnyitási engedély
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Működési engedélyek')">
-                                <span class="status-indicator status-online"></span>
-                                Működési engedélyek
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Kereskedelmi engedélyek')">
-                                <span class="status-indicator status-online"></span>
-                                Kereskedelmi engedélyek
-                            </a>
-                        </li>
-                        <li class="service-link">
-                            <a href="#" onclick="openService('Vendéglátóhelyi engedélyek')">
-                                <span class="status-indicator status-online"></span>
-                                Vendéglátóhelyi engedélyek
-                            </a>
-                        </li>
-                    </ul>
-                    <a href="#" class="category-action-btn">Minden vállalkozási ügy ➡️</a>
-                </div>
-            </div>
-
-            <!-- Segítség szekció -->
-            <div class="help-section">
-                <h3>💬 Segítségre van szüksége?</h3>
-                <p>Ha nem találja az ügyét, vagy segítségre van szüksége az ügyintézésben, vegye fel velünk a kapcsolatot!</p>
-                <div class="help-contacts">
-                    <a href="#" class="help-contact" onclick="bookAppointment()">📅 Időpontfoglalás</a>
-                </div>
-            </div>
+            </a>
         </div>
-    </main>
 
-    <script>
-        function goBack() {
-            window.history.back();
-        }
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-teal">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                    <h3>Időpontfoglalás</h3>
+                    <p>Ügyintézési időpont foglalása ügyfélszolgálatra</p>
+                </div>
+            </a>
+        </div>
 
-        function openService(serviceName) {
-            alert(`Átirányítás: ${serviceName}\n\nEz egy demo verzió. A valós rendszerben itt megnyílna az ügyintézési űrlap.`);
-        }
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-orange">
+                <i class="bi bi-credit-card"></i>
+                <div>
+                    <h3>Befizetések</h3>
+                    <p>Díjak, illetékek áttekintése és rendezése</p>
+                </div>
+            </a>
+        </div>
 
-        function bookAppointment() {
-            alert('Időpontfoglalási rendszer megnyitása...\nVálassza ki a megfelelő időpontot személyes ügyintézéshez.');
-        }
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-green">
+                <i class="bi bi-envelope-paper"></i>
+                <div>
+                    <h3>Beadványok</h3>
+                    <p>Új kérelem vagy beadvány benyújtása</p>
+                </div>
+            </a>
+        </div>
 
-        // Keresési funkció
-        document.getElementById('searchInput').addEventListener('input', function (e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const serviceLinks = document.querySelectorAll('.service-link');
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-purple">
+                <i class="bi bi-person-badge"></i>
+                <div>
+                    <h3>Személyes ügyek</h3>
+                    <p>Folyamatban lévő ügyek nyomon követése</p>
+                </div>
+            </a>
+        </div>
 
-            serviceLinks.forEach(link => {
-                const text = link.textContent.toLowerCase();
-                if (text.includes(searchTerm)) {
-                    link.style.display = 'block';
-                } else {
-                    link.style.display = 'none';
-                }
-            });
+        <div class="col-6 col-md-4">
+            <a href="#" class="metro-tile tile-dark">
+                <i class="bi bi-question-circle"></i>
+                <div>
+                    <h3>Ügyfélszolgálat</h3>
+                    <p>Ha kérdésed van, akkor a discord szerveren érdeklődhetsz!</p>
+                </div>
+            </a>
+        </div>
 
-            // Üres kategóriák elrejtése
-            const categories = document.querySelectorAll('.category-card');
-            categories.forEach(category => {
-                const visibleLinks = Array.from(category.querySelectorAll('.service-link')).filter(link => link.style.display !== 'none');
-                if (visibleLinks.length === 0 && searchTerm.trim() !== '') {
-                    category.style.display = 'none';
-                } else {
-                    category.style.display = 'flex';
-                }
-            });
-        });
+    </div>
+</div>
 
-        // Keresés gomb
-        document.querySelector('.search-btn').addEventListener('click', function () {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput.value.trim() === '') {
-                alert('Kérjük, adjon meg keresési kifejezést!');
-                searchInput.focus();
-            }
-        });
+<footer class="site-footer">
+    © 2026 Ügyintézési Portál
+</footer>
 
-        // Enter billentyű a kereséshez
-        document.getElementById('searchInput').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                document.querySelector('.search-btn').click();
-            }
-        });
-
-        // Betöltési animáció
-        document.addEventListener('DOMContentLoaded', function () {
-            const cards = document.querySelectorAll('.category-card');
-            cards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, index * 100);
-            });
-        });
-    </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
