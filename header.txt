@@ -1,0 +1,25 @@
+# A modpack 3.0 verziójának tervei
+
+**Szóval mit kell tudni erről?**
+A modpack a hónapok alatt majdnem dupla akkorára nőtt, mint tavaly. Ez nem csak tárhelyet pazarol, de szűkebb memórialimiteken belül problémát okoz.
+Bár 2.4 óta lényegesen kevesebb a crash, mint előtte, illetve olyan mély változások mint 2.4 előtt nincsenek, közel sem tökéletes az állapot. A modpack kényelmesen megeszik 6-8gb memóriát, ami sokaknak nem fér bele.
+A 2.6 és 2.7 (és újabb) verziók több szerver és kliens oldalú mixint behoztak, ám ezek törékenyek. Ez azt is jelenti, hogy mostantól fokozatos és nem fast-forwardok lesznek a mod updatek.
+
+**Mi a cél ezzel?**
+- A modpack tárhelyhasználatának legalább 1/3-os csökkentése. Lehetőleg 1/2.
+- A modpack memórialábnyomának csökkentése 3-4gb-re.
+- Az instabil, régi, vagy csak már nem használt modok eldobása.
+- Spórolás.
+
+**Mi várható?**
+A 3.0 verzió főként nem használt modokat távolít el, configokat standardizál, és a CDN-t újítja meg (erre még kitérünk)
+
+**És most a CDN-nel mi van?**
+Igen, itt, most bizony ki lesz mondva: *A CDN VISSZATÉR!* Újra a weboldalról tudod majd letölteni az új verziót, nem kell koldulni egyetlen discord szerveren se az .mrpack fájlért.
+*(Egy kis ára van ennek: Curseforge .zip és mods.zip NEM lesz, csak .mrpack!)*
+
+## Ígéretek
+- A 3.0 verzió 2027 januárjáig megérkezik és játszható lesz
+- A 3.0 verzióval 2027 áprilisáig frissítés nélkül fel tudsz lépni (kivéve fontos optimalizációkat és patcheket)
+
+**Nyisd az újévet a Minecity 3.0-n!**

@@ -222,6 +222,244 @@
         .tile-orange { background-color: #c08e7b; }
         .tile-green { background-color: #849f71; }
         .tile-dark { background-color: #5c6b73; }
+
+        a.metro-tile {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        a.metro-tile:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16) !important;
+        }
+
+        /* ===================================================================
+           3.0 ÚJÉV – hírlépjelző, hírkártyák és visszaszámláló
+        =================================================================== */
+        .news-ticker {
+            display: flex;
+            align-items: stretch;
+            background-color: #2b4c68;
+            color: #fff;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border-radius: 2px;
+        }
+
+        .news-ticker-label {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: #c08e7b;
+            padding: 0.65rem 1rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .news-ticker-window {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .news-ticker-track {
+            display: flex;
+            width: max-content;
+            animation: news-ticker-scroll 34s linear infinite;
+        }
+
+        .news-ticker-group {
+            display: flex;
+            gap: 3rem;
+            padding: 0.65rem 3rem 0.65rem 0;
+            font-size: 0.92rem;
+        }
+
+        .news-ticker-group span { white-space: nowrap; }
+
+        .news-ticker-window:hover .news-ticker-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes news-ticker-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .news-ticker-track { animation: none; }
+        }
+
+        .release-section { margin-bottom: 3.5rem; }
+
+        .release-kicker {
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            color: #c08e7b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .release-lead {
+            max-width: 680px;
+            margin-bottom: 0;
+            color: #5a7387;
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        .release-countdown {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 210px;
+            padding: 1rem 1.25rem;
+            background-color: #2b4c68;
+            color: #fff;
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .release-countdown span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        .release-countdown strong {
+            margin: 0.2rem 0;
+            font-size: 1.4rem;
+            font-weight: 400;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .release-countdown small {
+            font-size: 0.72rem;
+            opacity: 0.65;
+        }
+
+        .news-card {
+            height: 100%;
+            padding: 1.4rem;
+            background: #fff;
+            border: 1px solid #e3e8ec;
+            border-top: 4px solid #799bbb;
+            box-shadow: 0 6px 18px rgba(60, 80, 95, 0.06);
+        }
+
+        .news-card-teal   { border-top-color: #6c9a96; }
+        .news-card-orange { border-top-color: #c08e7b; }
+        .news-card-green  { border-top-color: #849f71; }
+
+        .news-card .bi {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #5c80a1;
+            font-size: 1.5rem;
+        }
+
+        .news-label {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #8a9aa5;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .news-card h3 {
+            color: #33444f;
+            font-size: 1.08rem;
+            font-weight: 600;
+        }
+
+        .news-card p {
+            margin-bottom: 0;
+            color: #647783;
+            font-size: 0.92rem;
+            font-weight: 300;
+            line-height: 1.55;
+        }
+
+        .release-note,
+        .release-promise {
+            height: 100%;
+            padding: 1.5rem;
+            background: #fff;
+            border: 1px solid #e3e8ec;
+        }
+
+        .release-note { border-left: 4px solid #799bbb; }
+        .release-promise { border-left: 4px solid #c08e7b; }
+
+        .release-note h3,
+        .release-promise h3 {
+            margin-bottom: 1rem;
+            color: #33444f;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .release-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .release-list li {
+            display: flex;
+            gap: 0.65rem;
+            padding: 0.45rem 0;
+            color: #556772;
+            font-size: 0.94rem;
+            font-weight: 300;
+        }
+
+        .release-list li .bi { color: #6c9a96; }
+
+        .release-promise p {
+            color: #556772;
+            font-size: 0.94rem;
+            font-weight: 300;
+            line-height: 1.55;
+        }
+
+        .release-promise p .bi { color: #c08e7b; }
+
+        .release-cta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding: 1.5rem 1.75rem;
+            background: linear-gradient(120deg, #2b4c68 0%, #5c80a1 70%, #799bbb 100%);
+            color: #fff;
+        }
+
+        .release-cta h2 {
+            margin-bottom: 0.25rem;
+            font-size: clamp(1.35rem, 3vw, 1.9rem);
+            font-weight: 300;
+        }
+
+        .release-cta p {
+            margin-bottom: 0;
+            color: #e6edf2;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
     </style>
 </head>
 <body>
@@ -236,11 +474,13 @@
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav gap-2">
                     <li class="nav-item"><a class="nav-link px-3" href="lexikon/index.html">Lexikon</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="/MineSearch/">MineSearch</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="MineSearch/">MineSearch</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#bank">Bank</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="ugyintezes.html">Ügyintézés</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="/mkk/index.html">MKK</a></li>
-                    <li class="nav-item"><a class="nav-link px-3" href="/modpack/index.html">Modpack</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="mkk/index.html">MKK</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="mvt/index.html">MVT</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="katasztrofavedelem/index.html">Katasztrófavédelem</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="modpack/index.html">Modpack</a></li>
                 </ul>
             </div>
         </div>
@@ -258,14 +498,145 @@
         <div class="hero-panorama-dots" id="panoramaDots"></div>
 
         <div class="hero-panorama-content container">
-            <div class="hero-panorama-eyebrow">Minecity · utcaképek</div>
-            <h1>Üdvözöl Minecity!</h1>
-            <p class="lead">Egy kiváló Minecraft RP szerver, óriási, immerzív mappal.</p>
-            <a href="#szolgaltatasok" class="btn btn-light rounded-0 mt-2 px-4">Szolgáltatások felfedezése</a>
+            <div class="hero-panorama-eyebrow">Minecity · 3.0 Újév</div>
+            <h1>Nyisd az újévet a Minecity 3.0-n!</h1>
+            <p class="lead">Kisebb, gyorsabb modpack, fokozatos frissítések – és igen, a CDN visszatér.</p>
+            <a href="#ujev" class="btn btn-light rounded-0 mt-2 px-4">3.0 Újév hírei</a>
+            <a href="modpack/index.html" class="btn btn-outline-light rounded-0 mt-2 px-4 ms-2">Modpack</a>
         </div>
     </section>
 
     <main class="container py-5">
+
+        <!-- 3.0 ÚJÉV: futó hírsáv -->
+        <div class="news-ticker" aria-label="3.0 Újév hírek">
+            <div class="news-ticker-label">
+                <i class="bi bi-megaphone-fill"></i>
+                <span>3.0 Újév</span>
+            </div>
+            <div class="news-ticker-window">
+                <div class="news-ticker-track">
+                    <div class="news-ticker-group">
+                        <span><strong>CDN:</strong> újra a weboldalról jön a .mrpack</span>
+                        <span><strong>Csak .mrpack:</strong> CurseForge .zip és mods.zip nem lesz</span>
+                        <span><strong>Cél:</strong> 3–4 GB RAM, 1/3–1/2 tárhely</span>
+                        <span><strong>Határidő:</strong> 2027. január</span>
+                    </div>
+                    <div class="news-ticker-group" aria-hidden="true">
+                        <span><strong>CDN:</strong> újra a weboldalról jön a .mrpack</span>
+                        <span><strong>Csak .mrpack:</strong> CurseForge .zip és mods.zip nem lesz</span>
+                        <span><strong>Cél:</strong> 3–4 GB RAM, 1/3–1/2 tárhely</span>
+                        <span><strong>Határidő:</strong> 2027. január</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3.0 ÚJÉV: a kiadás körüli hírek -->
+        <section id="ujev" class="release-section">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                <div>
+                    <div class="release-kicker">Minecity 3.0 · Újév</div>
+                    <h2 class="font-weight-light text-secondary mb-2">A nagy 3.0 Újév kiadás</h2>
+                    <p class="release-lead">
+                        A modpack a hónapok alatt majdnem dupla akkora lett, mint tavaly. A 3.0 célja,
+                        hogy ezt visszavigye: kevesebb tárhely, kevesebb memória, és egy egyszerűbb
+                        letöltési út mindenkinek.
+                    </p>
+                </div>
+                <div class="release-countdown" id="releaseCountdown" aria-live="polite">
+                    <span>3.0 érkezéséig</span>
+                    <strong id="countdownValue">…</strong>
+                    <small>cél: 2027. január</small>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="news-card">
+                        <i class="bi bi-hdd-stack"></i>
+                        <span class="news-label">Miért?</span>
+                        <h3>Majdnem dupla méret</h3>
+                        <p>
+                            A modpack majdnem duplájára nőtt tavaly óta. Ez nem csak tárhelyet pazarol,
+                            hanem szűkebb memórialimiteknél problémát is okoz.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="news-card news-card-teal">
+                        <i class="bi bi-diagram-3"></i>
+                        <span class="news-label">Mi változik?</span>
+                        <h3>Fokozatos frissítések</h3>
+                        <p>
+                            A 2.6 és 2.7 óta több szerver- és kliensoldali mixin került be, ezek pedig
+                            törékenyek. Mostantól fokozatos modupdatek jönnek, nem fast-forwardok.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="news-card news-card-orange">
+                        <i class="bi bi-cloud-arrow-down"></i>
+                        <span class="news-label">A nagy visszatérés</span>
+                        <h3>A CDN visszatér!</h3>
+                        <p>
+                            Újra a weboldalról tudod letölteni az új verziót, nem kell Discord
+                            szerveren koldulni érte. CurseForge .zip és mods.zip viszont nem lesz.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="news-card news-card-green">
+                        <i class="bi bi-memory"></i>
+                        <span class="news-label">Cél</span>
+                        <h3>3–4 GB RAM</h3>
+                        <p>
+                            A modpack kényelmesen megeszik 6–8 GB memóriát, ami sokaknak nem fér bele.
+                            A 3.0 memórialábnyoma 3–4 GB körül lesz.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-lg-7">
+                    <div class="release-note">
+                        <h3><i class="bi bi-list-check me-2"></i>Mi várható a 3.0-tól?</h3>
+                        <ul class="release-list">
+                            <li><i class="bi bi-check2-circle"></i><span>A tárhelyhasználat legalább 1/3-os, lehetőleg 1/2-es csökkentése.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Az instabil, régi vagy már nem használt modok eltávolítása.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Configok standardizálása és spórolás.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Megújuló CDN – a letöltés újra egy helyen, a weboldalon.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="release-promise">
+                        <h3><i class="bi bi-calendar2-check me-2"></i>Ígéretek</h3>
+                        <p>
+                            <i class="bi bi-calendar-event me-1"></i>
+                            A 3.0 verzió <strong>2027 januárjáig</strong> megérkezik és játszható lesz.
+                        </p>
+                        <p>
+                            <i class="bi bi-calendar-range me-1"></i>
+                            A 3.0-val <strong>2027 áprilisáig</strong> frissítés nélkül fel tudsz lépni
+                            (kivéve fontos optimalizációk és patchek).
+                        </p>
+                        <p class="mb-0 text-secondary">
+                            <strong>Nyisd az újévet a Minecity 3.0-n!</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="release-cta">
+                <div>
+                    <h2>Nyisd az újévet a Minecity 3.0-n!</h2>
+                    <p>Egy letöltés, egy csomag, kevesebb baj. A részletek a modpack oldalán.</p>
+                </div>
+                <a href="modpack/index.html" class="btn btn-light rounded-0 px-4">Irány a modpack</a>
+            </div>
+        </section>
 
         <!-- Szolgáltatások (Metro Csempe Grid) -->
         <section id="szolgaltatasok">
@@ -293,33 +664,33 @@
                 </div>
 
                 <div class="col-12 col-md-4" id="bank">
-                    <div class="metro-tile tile-purple shadow-sm">
+                    <a href="bank/user/index.html" class="metro-tile tile-purple shadow-sm">
                         <i class="bi bi-bank"></i>
                         <div>
                             <h3>Bank, pénz</h3>
                             <p>Munkahelyek, adó, és más realisztikus rendszer. Persze nem fájdalmas módon.</p>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-12 col-md-8">
-                    <div class="metro-tile tile-dark shadow-sm">
+                    <a href="ugyintezes.html" class="metro-tile tile-dark shadow-sm">
                         <i class="bi bi-bank2"></i>
                         <div>
                             <h3>Önkormányzat & E-ügyintézés</h3>
                             <p>Online ügyintézés, dokumentumok, bejelentések és hivatalos információk elérése egyszerűen. Az ügyintézés alatt minden mást elérhetsz!</p>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-12 col-md-6">
-                    <div class="metro-tile tile-green shadow-sm">
+                    <a href="mkk/index.html" class="metro-tile tile-green shadow-sm">
                         <i class="bi bi-bus-front"></i>
                         <div>
                             <h3>MKK Közlekedés</h3>
                             <p>Megbízható vasút, gyakran járó villamosok, és ingyenes ám mégis megbízható közösségi közlekedés.</p>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <div class="col-12 col-md-6">
@@ -410,7 +781,7 @@
 
             function showNextPanorama() {
                 const idx = randomIndex();
-                const src = '/panorama/panorama' + idx + '.png';
+                const src = 'panorama/panorama' + idx + '.png';
 
                 // A most még láthatatlan képet nullázzuk: nincs animáció, nincs
                 // korábbi zoom-állapot, hogy a következő indítás mindig 0-ról,
@@ -453,6 +824,41 @@
 
             showNextPanorama();
             setInterval(showNextPanorama, CHANGE_INTERVAL_MS);
+        })();
+    </script>
+
+    <!-- 3.0 Újév visszaszámláló: 2027. január 1. (közép-európai idő) -->
+    <script>
+        (function () {
+            const target = new Date('2027-01-01T00:00:00+01:00').getTime();
+            const value = document.getElementById('countdownValue');
+            if (!value) return;
+
+            function pad(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            let timer;
+
+            function updateCountdown() {
+                const remaining = target - Date.now();
+
+                if (remaining <= 0) {
+                    value.textContent = 'A 3.0 itt van!';
+                    clearInterval(timer);
+                    return;
+                }
+
+                const days = Math.floor(remaining / 86400000);
+                const hours = Math.floor((remaining % 86400000) / 3600000);
+                const minutes = Math.floor((remaining % 3600000) / 60000);
+                const seconds = Math.floor((remaining % 60000) / 1000);
+
+                value.textContent = days + 'n ' + pad(hours) + 'ó ' + pad(minutes) + 'p ' + pad(seconds) + 'mp';
+            }
+
+            updateCountdown();
+            timer = setInterval(updateCountdown, 1000);
         })();
     </script>
 </body>
