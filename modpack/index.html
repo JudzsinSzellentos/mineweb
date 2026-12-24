@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minecity Modpack</title>
+    <title>Minecity Modpack - 3.0 Újév</title>
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -84,6 +84,25 @@
             transform: scale(0.95);
         }
 
+        /* Fő Banner / Cím */
+        .hero-banner {
+            background-color: var(--panel);
+            border: 1px solid var(--line);
+            border-left: 6px solid var(--accent);
+            padding: 2.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .text-accent {
+            color: var(--accent) !important;
+        }
+
         /* METRO Csempék */
         .metro-tile {
             height: 100%;
@@ -105,6 +124,20 @@
             border-color: var(--accent);
             background-color: rgba(127,178,74,0.12);
             color: var(--text);
+        }
+
+        /* Kiemelt 3.0 Újév letöltő csempe */
+        .metro-tile-hero {
+            background: linear-gradient(135deg, rgba(127,178,74,0.14) 0%, rgba(36,43,34,0.95) 100%);
+            border: 2px solid var(--accent);
+            padding: 2rem;
+            min-height: 260px;
+        }
+
+        .metro-tile-hero:hover {
+            background: linear-gradient(135deg, rgba(127,178,74,0.22) 0%, rgba(36,43,34,1) 100%);
+            border-color: #a2db65;
+            transform: scale(0.985);
         }
 
         .metro-tile .icon-main {
@@ -137,7 +170,7 @@
             border: 1px solid var(--accent-dark);
             color: var(--accent);
             font-weight: normal;
-            background: rgba(0,0,0,0.2);
+            background: rgba(0,0,0,0.3);
             font-size: 0.75rem;
             padding: 4px 8px;
             margin-bottom: 4px;
@@ -151,12 +184,8 @@
         .info-panel {
             background-color: var(--panel);
             border: 1px solid var(--line);
-            padding: 2.5rem;
+            padding: 2rem;
             height: 100%;
-        }
-
-        .metro-tile-mini {
-            min-height: 100px;
         }
 
         /* Szöveg, ami rákattintáskor jelenik meg */
@@ -166,10 +195,172 @@
             color: var(--accent);
             transform: none !important;
         }
+
+        /* ==========================================
+           METRO ACCORDION / LENYÍLÓ SZEKCIÓK
+           ========================================== */
+        .metro-accordion .accordion-item {
+            background-color: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 0 !important;
+            margin-bottom: 1.25rem;
+        }
+
+        .metro-accordion .accordion-button {
+            background-color: var(--panel);
+            color: var(--text);
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 0 !important;
+            border: none;
+            box-shadow: none !important;
+            padding: 1.25rem 1.5rem;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .metro-accordion .accordion-button:not(.collapsed) {
+            background-color: rgba(127, 178, 74, 0.12);
+            color: var(--accent);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .metro-accordion .accordion-button:hover {
+            background-color: rgba(127, 178, 74, 0.08);
+            color: var(--accent);
+        }
+
+        .metro-accordion .accordion-button::after {
+            filter: invert(75%) sepia(30%) saturate(600%) hue-rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+
+        .metro-accordion .accordion-body {
+            background-color: var(--panel);
+            color: var(--text);
+            padding: 1.75rem;
+        }
+
+        /* FaQ elemek */
+        .faq-item {
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-answer {
+            font-size: 1rem;
+            color: var(--text);
+            padding-left: 1.75rem;
+        }
+
+        /* Launcher Kártyák */
+        .launcher-card {
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--line);
+            padding: 1.25rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .launcher-card:hover {
+            border-color: var(--accent);
+            background-color: rgba(127, 178, 74, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Kiemelt launcher stílusok */
+        .launcher-card.curseforge-card {
+            border-color: rgba(255, 193, 7, 0.5);
+            background-color: rgba(255, 193, 7, 0.05);
+        }
+
+        .launcher-card.curseforge-card:hover {
+            border-color: #ffc107;
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+
+        .launcher-card.tlauncher-card {
+            border-color: rgba(220, 53, 69, 0.5);
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+
+        .launcher-card.tlauncher-card:hover {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+
+        /* Launcher Státusz Badgek */
+        .badge-success-custom {
+            border: 1px solid var(--accent);
+            background-color: rgba(127, 178, 74, 0.2);
+            color: var(--accent);
+            font-weight: 700;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-warning-custom {
+            border: 1px solid #ffc107;
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #ffca2c;
+            font-weight: 700;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-danger-custom {
+            border: 1px solid #dc3545;
+            background-color: rgba(220, 53, 69, 0.25);
+            color: #ff6b6b;
+            font-weight: 700;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge-neutral-custom {
+            border: 1px solid var(--line);
+            background-color: rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            font-weight: 600;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
     </style>
 </head>
 <body>
 
+    <!-- Navigáció -->
     <nav class="navbar sticky-top p-3">
         <div class="container-fluid px-md-4">
             <a href="#" class="brand">
@@ -177,8 +368,8 @@
                 Minecity Modpack
             </a>
             <div class="d-flex align-items-center">
-                <span class="nav-tag d-none d-sm-inline-block">Minecraft 1.20.1 | Forge</span>
-                <a href="/index.html" class="menu-btn shadow-sm">
+                <span class="nav-tag d-none d-sm-inline-block">Minecraft 1.20.1 | Forge | 3.0 Újév</span>
+                <a href="../index.html" class="menu-btn shadow-sm">
                     <i class="bi bi-grid-1x2"></i>
                     <span>Főmenü</span>
                 </a>
@@ -186,147 +377,338 @@
         </div>
     </nav>
 
-    <main class="container py-5">
-        <div class="row g-4">
-            <div class="col-12 col-xl-5">
-                <div class="info-panel shadow-sm">
-                    <h1 class="mb-3">Kliens Változatok</h1>
-                    <p class="text-muted-custom fs-5 mb-4">
-                        Tudjuk, hogy nem mindenkinek van Paks II a gépében, ezért van 3 csatorna. Válaszd a géped specifikációihoz leginkább illő verziót azért, hogy játszható legyen a játék.
-                        Ha 2.6-os, vagy újabb a kliensed, nem szükséges itt frissítened.
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeLxz9VLP7c9pyqrmPxV4SQq2xLHojmYtdzuQJJ9fK9hS8ehQ/viewform?usp=header" class="menu-btn shadow-sm"> Kérdőív </a>
-                    </p>
-                    <p class="text-muted-custom">
-                        Ha nem vagy biztos a döntésben, a <strong>Sima</strong> verziót ajánljuk, amely a legtöbb modern rendszeren tökéletesen elfut. Amennyiben Curseforge-on szeretnéd játszani, kérlek írj nekem.
-                    </p>
-                </div>
+    <main class="container py-4">
+
+        <!-- Nagy Cím Legfelül -->
+        <div class="hero-banner shadow-sm">
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge-system"><i class="bi bi-patch-check-fill text-accent me-1"></i> 3.0 ÚJÉV</span>
+                <span class="nav-tag d-none d-md-inline-block m-0">Forge 1.20.1</span>
             </div>
-
-            <div class="col-12 col-xl-7">
-                <h3 class="mb-3 font-weight-light text-muted-custom">| Letöltési Csatornák | Jelenlegi  verzió: 2.6 |</h3>
-                <!-- JS rendereli ide a csatornákat -->
-                <div class="row g-3" id="modpack-channels-container"></div>
-
-                <h3 class="mt-5 mb-3 font-weight-light text-muted-custom">Satöbbi</h3>
-                <div class="row g-3">
-                    <div class="col-12 col-md-6">
-                        <!-- Az extrák is JS letöltést használnak mostantól -->
-                        <div onclick="startJsDownload(event, 'https://github.com/JudzsinSzellentos/mineweb/releases/tag/modlista', 'ext_modlist')" class="metro-tile metro-tile-mini shadow-sm">
-                            <i class="bi bi-file-earmark-zip icon-main" style="font-size: 1.5rem;"></i>
-                            <p class="text-muted-custom small mb-1">Kőkorszaki launcherekhez</p>
-                            <div class="metro-tile-title" style="font-size: 1rem;">
-                                Sima Modlista letöltése (DEPRECATED)<span class="action-indicator" id="indicator-ext_modlist">→</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-6">
-                        <div onclick="startJsDownload(event, 'https://adoptium.net/download?link=https%3A%2F%2Fgithub.com%2Fadoptium%2Ftemurin17-binaries%2Freleases%2Fdownload%2Fjdk-17.0.20%252B8%2FOpenJDK17U-jre_x64_windows_hotspot_17.0.20_8.msi&vendor=Adoptium', 'ext_temurin')" class="metro-tile metro-tile-mini shadow-sm" style="border-left: 4px solid var(--accent);">
-                            <i class="bi bi-cup-hot icon-main" style="font-size: 1.5rem;"></i>
-                            <p class="text-muted-custom small mb-1">Optimális teljesítményhez</p>
-                            <div class="metro-tile-title" style="font-size: 1rem;">
-                                Temurin JRE letöltés <span class="action-indicator" id="indicator-ext_temurin">→</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <h1 class="hero-title display-5 mb-3">
+                Nyisd az újévet a Minecity 3.0-val!
+            </h1>
+            <p class="text-muted-custom fs-5 mb-0" style="max-width: 900px;">
+                Egyetlen, gondosan finomhangolt és stabil csomag mindenkinek. Nem kell többé választanod a különböző csatornák között – a 3.0 Újév maximális stabilitást és optimális teljesítményt nyújt!
+            </p>
         </div>
+
+        <!-- Fő Szekció: 1 db .mrpack letöltés és kísérő információk -->
+        <div class="row g-4 mb-4">
+            
+            <!-- Egyetlen .mrpack Letöltési Kártya -->
+            <div class="col-12 col-xl-7">
+                <div onclick="startJsDownload(event, MODPACK_DOWNLOAD_URL, 'modpack_3_0')" class="metro-tile metro-tile-hero shadow-sm">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="p-3" style="background: rgba(0,0,0,0.3); border: 1px solid var(--accent);">
+                                    <i class="bi bi-box-seam icon-main m-0" style="font-size: 2.75rem; line-height: 1;"></i>
+                                </div>
+                                <div>
+                                    <span class="badge-system mb-1">Hivatalos Klienscsomag</span>
+                                    <h2 class="h3 mb-0 fw-bold text-white">Minecity 3.0 Újév (.mrpack)</h2>
+                                    <span class="text-muted-custom small">Modrinth formátum • Közvetlenül importálható</span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge-system"><i class="bi bi-memory"></i> 4-8 GB RAM</span><br>
+                                <span class="badge-system"><i class="bi bi-cpu"></i> 4+ magos CPU</span>
+                            </div>
+                        </div>
+
+                        <p class="text-muted-custom fs-6 mb-4">
+                            A Minecity hivatalos, egységesített 3.0 Újév kiadása. Tartalmazza az összes szükséges modot, szerverkapcsolati beállítást, teljesítmény-optimalizációt és shader támogatást a zökkenőmentes élményért. Töltsd le és húzd be a launcheredbe!
+                        </p>
+                    </div>
+
+                    <div class="metro-tile-title pt-3 border-top border-secondary-subtle">
+                        <span class="d-flex align-items-center gap-2 fs-5 text-white">
+                            <i class="bi bi-download text-accent"></i> <strong>Minecity 3.0 Újév letöltése (.mrpack)</strong>
+                        </span>
+                        <span class="action-indicator" id="indicator-modpack_3_0">→</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Oldalsó Információs Panel -->
+            <div class="col-12 col-xl-5">
+                <div class="info-panel shadow-sm h-100">
+                    <div class="badge-system mb-3"><i class="bi bi-file-earmark-zip me-1"></i> Csak .mrpack</div>
+                    <h3 class="mb-3">Információk</h3>
+                    <p class="text-muted-custom mb-3">
+                        A korábbi 3 csatorna (Nehéz, Sima, Könnyített) helyett mostantól ez az egyetlen, hivatalosan karbantartott kiadás érhető el.
+                    </p>
+                    <p class="text-muted-custom mb-4">
+                        A 3.0-val a régi, külön letölthető CurseForge .zip és mods.zip csomagok megszűnnek. Mindenki ugyanazt az egy .mrpack fájlt kapja, közvetlenül erről az oldalról.
+                    </p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSeLxz9VLP7c9pyqrmPxV4SQq2xLHojmYtdzuQJJ9fK9hS8ehQ/viewform?usp=header" target="_blank" rel="noopener" class="menu-btn shadow-sm d-inline-flex">
+                        <i class="bi bi-clipboard2-check"></i>
+                        <span>Visszajelzési Kérdőív</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LENYÍLÓ SZEKCIÓK (FaQ & Launcherek) -->
+        <div class="accordion metro-accordion" id="accordionSections">
+
+            <!-- 1. NAGY FaQ LENYÍLÓ -->
+            <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header" id="headingFaq">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFaq" aria-expanded="false" aria-controls="collapseFaq">
+                        <i class="bi bi-question-circle-fill me-2 text-accent fs-4"></i>
+                        <span>Gyakran Ismételt Kérdések (FaQ)</span>
+                    </button>
+                </h2>
+                <div id="collapseFaq" class="accordion-collapse collapse" aria-labelledby="headingFaq" data-bs-parent="#accordionSections">
+                    <div class="accordion-body">
+                        
+                        <!-- FaQ Kérdés-Felelet lista -->
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="bi bi-patch-question-fill"></i> Tört a szerver?
+                            </div>
+                            <div class="faq-answer">
+                                Igen.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="bi bi-patch-question-fill"></i> Jó?
+                            </div>
+                            <div class="faq-answer">
+                                Aha, nagyon.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="bi bi-patch-question-fill"></i> El fog futni?
+                            </div>
+                            <div class="faq-answer">
+                                Lehet.
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <i class="bi bi-patch-question-fill"></i> Segít valaki fel setupolni a modpacket?
+                            </div>
+                            <div class="faq-answer">
+                                Igen, Bogyó. Pingeld meg 23-szor discordon. Ha nem válaszol folytasd.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. "ELFUT A LAUNCHEREDBEN?" LENYÍLÓ -->
+            <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header" id="headingLaunchers">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLaunchers" aria-expanded="false" aria-controls="collapseLaunchers">
+                        <i class="bi bi-controller me-2 text-accent fs-4"></i>
+                        <span>Elfut a launcheredben? (Működik a launchereddel?)</span>
+                    </button>
+                </h2>
+                <div id="collapseLaunchers" class="accordion-collapse collapse" aria-labelledby="headingLaunchers" data-bs-parent="#accordionSections">
+                    <div class="accordion-body">
+                        
+                        <p class="text-muted-custom mb-4">
+                            Az alábbi listában megtalálod a legnépszerűbb Minecraft launchereket és azok kompatibilitását a modpackkel (.mrpack formátum):
+                        </p>
+
+                        <div class="row g-3">
+                            
+                            <!-- Prism -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-box-arrow-in-down-right text-accent me-2"></i>Prism Launcher</h5>
+                                        <span class="badge-success-custom"><i class="bi bi-check2"></i> aha</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        Közvetlenül és hibátlanul kezeli a .mrpack fájlokat. Erősen ajánlott launcher!
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Modrinth -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-check-circle text-accent me-2"></i>Modrinth App</h5>
+                                        <span class="badge-success-custom"><i class="bi bi-check2"></i> aha</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        A .mrpack a Modrinth saját hivatalos formátuma, egy kattintással importálható.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- MultiMC -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-check-circle text-accent me-2"></i>MultiMC</h5>
+                                        <span class="badge-success-custom"><i class="bi bi-check2"></i> aha</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        Teljes mértékben támogatott, egyszerűen húzd be új példányként.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Curseforge (SÁRGÁVAL KIEMELT "szar launcher" IKON) -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card curseforge-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold text-white"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>CurseForge</h5>
+                                        <span class="badge-warning-custom"><i class="bi bi-exclamation-triangle-fill"></i> szar launcher</span>
+                                    </div>
+                                    <p class="text-warning-emphasis fw-bold mb-1">nem, rohadj meg</p>
+                                    <p class="text-muted-custom small mb-0">
+                                        Nem hajlandó natívan kezelni a .mrpack csomagokat. Válts inkább Prism-re vagy Modrinth-ra!
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- TLauncher (PIROSSAL KIEMELT "spyware launcher" IKON + TL Legacy LINK) -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card tlauncher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold text-white"><i class="bi bi-radioactive text-danger me-2"></i>TLauncher</h5>
+                                        <span class="badge-danger-custom"><i class="bi bi-shield-x"></i> spyware launcher</span>
+                                    </div>
+                                    <p class="text-danger fw-bold mb-1">nem, töröld azt le</p>
+                                    <p class="text-muted-custom small mb-0">
+                                        Tele van gyanús elemekkel és kémprogrammal, sürgősen szabadulj meg tőle! Használj helyette biztonságos launchert, például Prismet, Modrinthot vagy MultiMC-t.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- TL Legacy -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-question-circle text-muted-custom me-2"></i>TL Legacy</h5>
+                                        <span class="badge-neutral-custom">nemtom őszintén, lehet</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        Nem garantált az automatikus import, de kézzel vagy zipként kibontva működhet.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Minecraft Launcher -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-terminal text-muted-custom me-2"></i>Minecraft Launcher</h5>
+                                        <span class="badge-neutral-custom">Ha nagyon akarod biztos</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        Nincs közvetlen .mrpack kezelője. Ha nagyon akarod, Forge telepítés után a modokat kézzel bepakolhatod.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- A Prism és MultiMC tört forkjai -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-shield-exclamation text-warning me-2"></i>Prism és MultiMC tört forkjai</h5>
+                                        <span class="badge-warning-custom">valszeg ja</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        valszeg ja. de tokent abba se rakj bele.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Roblox -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-x-circle text-danger me-2"></i>Roblox</h5>
+                                        <span class="badge-danger-custom"><i class="bi bi-x-lg"></i> nem</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        Ez egy másik játék, nem fog rajta elindulni.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Pirító -->
+                            <div class="col-12 col-md-6">
+                                <div class="launcher-card">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="mb-0 fw-bold"><i class="bi bi-fire text-secondary me-2"></i>Pirító</h5>
+                                        <span class="badge-neutral-custom">attól függ</span>
+                                    </div>
+                                    <p class="text-muted-custom small mb-0">
+                                        attól függ
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
     </main>
 
-    <!-- JS Letöltő és Generáló Szkript -->
+    <!-- Bootstrap 5 Bundle JS (a lenyíló modulokhoz) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Letöltő és Konfigurációs Szkript -->
     <script>
-        const modpacks = [
-            {
-                id: "heavy",
-                title: "Nehéz",
-                icon: "bi-gpu-card",
-                desc: "A legszebb élmény. Tartalmazza a Distant Horizons-t a végtelen látótávolságért, és csak alap optimalizáló modokat használ. <strong>Fontos, hogy ez erősen experimentális, és egész instabil lehet a másik kettőhöz képest, kevés plusszal. </strong>",
-                ram: "8-10 GB",
-                cpu: "6 magos",
-                fileUrl: "Minecity nehéz 2.6.mrpack", // Később ide jön a valódi URL
-            },
-            {
-                id: "normal",
-                title: "Sima",
-                icon: "bi-display",
-                desc: "A standard verzió Distant Horizons nélkül. Beépített 1-2 startup tweakkel a gyorsabb és stabilabb betöltésért.",
-                ram: "4-6 GB",
-                cpu: "4 magos",
-                fileUrl: "Minecity 2.6.mrpack",
-            },
-            {
-                id: "light",
-                title: "Könnyített",
-                icon: "bi-feather",
-                desc: "A leggyorsabb verzió. Teljesen lecsupaszítva, rengeteg startup argumentummal és szigorú optimalizációval gyengébb gépekre.",
-                ram: "3-4 GB",
-                cpu: "2-4 magos",
-                fileUrl: "Minecity 2.6 könnyített.mrpack",
+        // =========================================================================
+        // KONFIGURÁCIÓ: ITT ÁLLÍTSD BE A .MRPACK FÁJL HELYÉT / LINKJÉT
+        // =========================================================================
+        // Ha a fájl neve vagy elérési útja megváltozik (pl. valódi URL-re),
+        // csak írd át az alábbi sort a kívánt fájlnévre vagy linkre:
+        const MODPACK_DOWNLOAD_URL = "Minecity 3.0.mrpack";
+
+        // =========================================================================
+        // GOLYÓÁLLÓ JS LETÖLTÉSI FÜGGVÉNY
+        // =========================================================================
+        function startJsDownload(event, fileUrl, indicatorId) {
+            if (event) {
+                event.preventDefault();
             }
-        ];
 
-        // HTML Kártyák renderelése
-        document.addEventListener('DOMContentLoaded', () => {
-            const container = document.getElementById('modpack-channels-container');
-            let htmlContent = '';
-
-            modpacks.forEach(pack => {
-                // Figyeld meg: a <a> helyett egy <div>-et használunk 'onclick' eseménnyel!
-                htmlContent += `
-                    <div class="col-12 col-md-4">
-                        <div onclick="startJsDownload(event, '${pack.fileUrl}', '${pack.id}')" class="metro-tile shadow-sm h-100 py-3">
-                            <div>
-                                <div class="d-flex justify-content-between align-items-start mb-3">
-                                    <i class="bi ${pack.icon} icon-main"></i>
-                                    <div class="text-end">
-                                        <span class="badge-system"><i class="bi bi-memory"></i> ${pack.ram}</span><br>
-                                        <span class="badge-system"><i class="bi bi-cpu"></i> ${pack.cpu}</span>
-                                    </div>
-                                </div>
-                                <p class="text-muted-custom small mb-4">${pack.desc}</p>
-                            </div>
-
-                            <div class="metro-tile-title">
-                                ${pack.title}
-                                <span class="action-indicator" id="indicator-${pack.id}">→</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            container.innerHTML = htmlContent;
-        });
-
-        // ==========================================
-        // JS LETÖLTÉSI LOGIKA
-        // ==========================================
-       function startJsDownload(event, fileUrl, indicatorId) {
             // 1. Vizuális visszajelzés
             const indicator = document.getElementById(`indicator-${indicatorId}`);
-            const originalContent = indicator.innerHTML;
 
-            if(indicator) {
+            if (indicator) {
+                const originalContent = indicator.innerHTML;
                 indicator.innerHTML = `<i class="bi bi-check2"></i> Letöltve`;
                 indicator.classList.add('downloading-text');
 
                 setTimeout(() => {
                     indicator.innerHTML = originalContent;
                     indicator.classList.remove('downloading-text');
-                }, 2000);
+                }, 2500);
             }
 
-            // 2. Golyóálló letöltési módszer
-            // Létrehozunk egy rejtett iframet (ez a legstabilabb, az oldal se villan egyet)
+            // 2. Rejtett iframe-es letöltés (stabil, az oldal nem villan)
             const iframe = document.createElement('iframe');
             iframe.style.display = 'none';
             iframe.src = fileUrl;
             document.body.appendChild(iframe);
 
-            // Pár másodperc múlva letakarítjuk a dom-ból, nehogy szemeteljük a memóriát
+            // Takarítás a DOM-ból
             setTimeout(() => {
                 document.body.removeChild(iframe);
-            }, 5000);
+            }, 6000);
         }
     </script>
 </body>
