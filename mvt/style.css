@@ -1,0 +1,586 @@
+/* ==========================================================================
+   MVT – Minecity Vasúttársaság
+   Közös stíluslap a metro / Fluent stílusban (a főoldal index.html hangulatában)
+   ========================================================================== */
+
+:root {
+    --mvt-red: #e10000;
+    --mvt-red-dark: #a80000;
+    --mvt-red-soft: #fbe3e3;
+    --mvt-ink: #333;
+    --mvt-muted: #5a7387;
+    --mvt-bg: #f4f7f6;
+    --mvt-line: #e3e8ec;
+
+    /* Metro csempe színek – egyeznek a főoldallal */
+    --tile-blue: #799bbb;
+    --tile-teal: #6c9a96;
+    --tile-purple: #9287a3;
+    --tile-orange: #c08e7b;
+    --tile-green: #849f71;
+    --tile-dark: #5c6b73;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--mvt-bg);
+    color: var(--mvt-ink);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--mvt-red-dark); }
+a:hover { color: var(--mvt-red); }
+
+/* --- Navigáció ----------------------------------------------------------- */
+
+.navbar {
+    z-index: 1050;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 300;
+    letter-spacing: 2px;
+    font-size: 1.35rem;
+    color: var(--mvt-red) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.navbar-brand .brand-mark {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.navbar-brand small {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 1.4px;
+    color: var(--mvt-muted);
+    text-transform: uppercase;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--mvt-muted) !important;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--mvt-red-dark) !important;
+    background-color: var(--mvt-red-soft);
+    border-bottom: 2px solid var(--mvt-red);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.mvt-hero {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-top: 1.75rem;
+    min-height: 420px;
+    aspect-ratio: 1500 / 620;
+    max-height: 520px;
+    overflow: hidden;
+    background-color: var(--mvt-red);
+    background-image: url('media/mvt-full.png');
+    background-size: cover;
+    background-position: center 38%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.mvt-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(30, 0, 0, 0.05) 0%,
+        rgba(30, 0, 0, 0.10) 40%,
+        rgba(40, 0, 0, 0.72) 84%,
+        rgba(40, 0, 0, 0.88) 100%);
+    pointer-events: none;
+}
+
+.mvt-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 2.5rem 0 3rem 0;
+    color: #fff;
+}
+
+.mvt-hero-eyebrow {
+    letter-spacing: 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #ffd9d9;
+    margin-bottom: 0.5rem;
+}
+
+.mvt-hero-content h1 {
+    font-weight: 300;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4);
+    margin-bottom: 0.6rem;
+}
+
+.mvt-hero-content p {
+    max-width: 640px;
+    font-weight: 300;
+    color: #f4e9e9;
+    margin-bottom: 1rem;
+}
+
+/* --- Általános szekció-címek --------------------------------------------- */
+
+.section-title {
+    font-weight: 300;
+    color: #55636d;
+    margin-bottom: 0.35rem;
+}
+
+.section-sub {
+    color: var(--mvt-muted);
+    font-weight: 300;
+    margin-bottom: 1.75rem;
+}
+
+.section-rule {
+    width: 56px;
+    height: 4px;
+    background: var(--mvt-red);
+    border: 0;
+    opacity: 1;
+    margin: 0 0 1rem 0;
+}
+
+/* --- Metro csempe -------------------------------------------------------- */
+
+.metro-tile {
+    height: 100%;
+    min-height: 200px;
+    padding: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+a.metro-tile:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+.metro-tile .bi {
+    font-size: 2.3rem;
+    opacity: 0.85;
+    align-self: flex-start;
+    margin-bottom: 1rem;
+}
+
+.metro-tile h3 {
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.metro-tile p {
+    font-size: 0.9rem;
+    margin: 0;
+    opacity: 0.92;
+    font-weight: 300;
+}
+
+.tile-blue   { background-color: var(--tile-blue); }
+.tile-teal   { background-color: var(--tile-teal); }
+.tile-purple { background-color: var(--tile-purple); }
+.tile-orange { background-color: var(--tile-orange); }
+.tile-green  { background-color: var(--tile-green); }
+.tile-dark   { background-color: var(--tile-dark); }
+.tile-red    { background-color: var(--mvt-red); }
+
+/* --- Kártyák ------------------------------------------------------------- */
+
+.mvt-card {
+    background: #fff;
+    border: 1px solid var(--mvt-line);
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(60, 80, 95, 0.06);
+    height: 100%;
+}
+
+.mvt-card .mvt-card-head {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--mvt-line);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.mvt-card .mvt-card-body { padding: 1.15rem 1.25rem; }
+
+/* --- Vonal-jelvény (metró stílusú karika) -------------------------------- */
+
+.line-badge {
+    flex: 0 0 auto;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: var(--tile-dark);
+}
+
+.line-badge.s   { background: var(--tile-blue); }
+.line-badge.g   { background: var(--tile-orange); }
+.line-badge.ic  { background: var(--tile-purple); }
+.line-badge.koil{ background: #4f7f6a; }
+
+.route-title {
+    font-weight: 500;
+    font-size: 1.02rem;
+    margin: 0;
+    color: #3f4b54;
+}
+
+.route-meta {
+    font-size: 0.78rem;
+    color: var(--mvt-muted);
+    margin: 0;
+}
+
+/* --- Megállólista chips -------------------------------------------------- */
+
+.stop-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.4rem;
+    margin: 0.85rem 0 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stop-list li {
+    font-size: 0.85rem;
+    padding: 0.22rem 0.6rem;
+    background: #eef2f5;
+    border: 1px solid var(--mvt-line);
+    border-radius: 999px;
+    color: #44515b;
+    white-space: nowrap;
+}
+
+.stop-list li.terminal {
+    background: var(--mvt-red-soft);
+    border-color: #f3bcbc;
+    color: var(--mvt-red-dark);
+    font-weight: 600;
+}
+
+.stop-arrow {
+    color: #b7c2cb;
+    font-size: 0.8rem;
+    list-style: none;
+}
+
+/* --- Jármű (fleet) kártyák ----------------------------------------------- */
+
+.fleet-class {
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--mvt-red);
+    letter-spacing: 1px;
+}
+
+.fleet-cars {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--mvt-muted);
+    border: 1px solid var(--mvt-line);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    background: #f6f8f9;
+}
+
+.car-diagram {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 34px;
+    margin-top: 0.9rem;
+}
+
+.car-diagram span {
+    flex: 1;
+    background: #d7dee3;
+    border-radius: 3px 3px 1px 1px;
+    height: 26px;
+    position: relative;
+}
+
+.car-diagram span.motor { background: var(--mvt-red); height: 30px; }
+.car-diagram span.mid   { height: 18px; background: #c3ccd3; }
+
+/* --- Állomásprogram progress --------------------------------------------- */
+
+.station-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--mvt-line);
+}
+
+.station-row:last-child { border-bottom: 0; }
+
+.station-name {
+    flex: 0 0 175px;
+    font-weight: 500;
+    color: #3f4b54;
+    font-size: 0.95rem;
+}
+
+.station-bar {
+    flex: 1 1 auto;
+    height: 12px;
+    background: #e8edf0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.station-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--tile-blue);
+    transition: width 0.6s ease;
+}
+
+.station-bar > span.done { background: var(--tile-green); }
+.station-bar > span.almost { background: #8fb98a; }
+.station-bar > span.mid { background: #d7a463; }
+.station-bar > span.low { background: #c98a7a; }
+
+.station-pct {
+    flex: 0 0 52px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--mvt-muted);
+    font-size: 0.88rem;
+}
+
+/* --- Hírek – szerkesztőségi (nem kártyás) stílus ------------------------- */
+
+.news-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mvt-muted);
+    margin-bottom: 0.85rem;
+}
+
+.news-tag {
+    background: #eef2f5;
+    border: 1px solid var(--mvt-line);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: #55636d;
+}
+
+.news-tag.is-lead {
+    background: var(--mvt-red-soft);
+    border-color: #f3bcbc;
+    color: var(--mvt-red-dark);
+}
+
+.news-headline {
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #2b3a45;
+    margin: 0 0 0.85rem;
+}
+
+.news-headline a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.news-headline a:hover {
+    color: var(--mvt-red-dark);
+}
+
+.news-standfirst {
+    font-size: 1.12rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #55636d;
+    margin: 0 0 1.1rem;
+}
+
+.news-body {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: #44515b;
+}
+
+.news-body p { margin: 0 0 1rem; }
+
+.news-body p:last-child { margin-bottom: 0; }
+
+.news-body ul {
+    margin: 0 0 1rem;
+    padding-left: 1.15rem;
+}
+
+.news-body li { margin-bottom: 0.35rem; }
+
+.news-meta {
+    font-size: 0.78rem;
+    color: var(--mvt-muted);
+    margin-top: 1rem;
+}
+
+/* Kiemelt, nagy cikk */
+.news-lead {
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 3px solid #2b3a45;
+}
+
+.news-lead .news-headline {
+    font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+}
+
+/* Kisebb cikkek */
+.news-article {
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--mvt-line);
+}
+
+.news-article .news-headline {
+    font-size: clamp(1.45rem, 2.8vw, 2rem);
+}
+
+/* Landing teaser lista */
+.news-list {
+    border-top: 1px solid var(--mvt-line);
+}
+
+.news-teaser {
+    padding: 1.9rem 0;
+    border-bottom: 1px solid var(--mvt-line);
+}
+
+.news-teaser:last-child { border-bottom: 0; }
+
+.news-teaser .news-headline {
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+}
+
+.news-teaser .news-standfirst {
+    font-size: 1.02rem;
+    margin-bottom: 0.6rem;
+}
+
+.news-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    color: var(--mvt-red-dark);
+    text-decoration: none;
+}
+
+.news-more:hover { color: var(--mvt-red); }
+
+.news-related {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--mvt-line);
+    font-size: 0.9rem;
+    color: var(--mvt-muted);
+}
+
+/* --- Táblázat ------------------------------------------------------------ */
+
+.mvt-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.92rem;
+}
+
+.mvt-table th {
+    text-align: left;
+    font-weight: 600;
+    color: #55636d;
+    background: #f6f8f9;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--mvt-line);
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.mvt-table td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--mvt-line);
+    vertical-align: top;
+}
+
+.mvt-table tr:last-child td { border-bottom: 0; }
+
+/* --- Lábléc -------------------------------------------------------------- */
+
+.site-footer {
+    background: #22292e;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 2rem 0;
+    margin-top: 4rem;
+    font-size: 0.82rem;
+}
+
+.site-footer a { color: rgba(255, 255, 255, 0.8); }
+
+@media (max-width: 575.98px) {
+    .station-name { flex-basis: 110px; font-size: 0.88rem; }
+    .station-pct  { flex-basis: 44px; }
+    .mvt-hero     { min-height: 320px; }
+}

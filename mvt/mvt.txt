@@ -1,0 +1,61 @@
+MVT - Minecity Vasúttársaság
+logo lista:
+mvt-reg.png - feher hatteren a logo
+mvt-full - egesz kep a logo
+mvt-tiny - icipici 256x256 logo ikonokra
+a tobbi bigyo svg-vel mehet
+
+# Vasútjáratok gyűjteménye
+Járat (kiadott vonat)
+
+MVT:
+(honállomás: minecity észak/dél)
+S 2: Minecity-déli - Bőrcsöny - Fitymádbodony - Fitymád (615)
+S 3: Minecity-északi - Minecity-Hannaváros - Beronhegy (reptér) - Bogyómező (330)
+S 4: Minecity-déli - Újváros (915)
+S 5: Minecity-északi - Kamka Falu - Bloktown (330)
+S 6: Minecity-északi - Minecity-Hannaváros - Beronhegy (reptér) - Brétapzisó (330)
+S 7: Újváros - Kocsmadúr - Fitymád (330)
+S 8: Bloktown - Kamka Falu - Recskázópankix (330)
+
+G 2: Újváros - Kanosföld - Minecity-északi - Recskázópankix (449)
+
+IC 1: Bloktown - Minecity-északi - Újváros (935)
+
+KiralyOIL Vasutak:
+(hon: Recskázópankix)
+KOIL 1: Recskázópankix - Minecity-északi - Kanosföld - Minecity-déli (Felnyársaló)
+KOIL 2: Recskázópankix - Minecity-Hannaváros - Beronhegy (reptér) (Úttörő)
+
+---
+
+Járműpark:
+MVT class 935 - Intercity minőségű emeletes motorvonat. 6 kocsi.
+MVT class 915 - Regionális minőségű emeletes motorvonat. 4 kocsi.
+MVT class 449 - Intercity minőségű gyorsvonat. 4 kocsi.
+MVT class 330 - Elővárosi/regionális minőségű motorvonat. 2 főkocsi + egy középső apró.
+MVT class 615 - Regionális minőségű motorvonat. 3 kocsi.
+KiralyOIL Felnyársaló - Intercity/regionális minőségű motorvonat. 4 kocsi.
+KiralyOIL Úttőrő (volt MVT class 343) - Felujított elővárosi vonat. 2 kocsi.
+
+---
+
+hírek amik kellenek:
+
+Minecity-északi és Beronhegy között átfogó felújítások jajlottak le.
+Az S 2 vonalra új rolling sock érkezett, a 615 (ez frissen lett felujítva)
+A "Minecity Állomásprogram", ami keretében a kisebb települések egyedülálló állomásainál:
+- új esőfedők kerülnek
+- ATM-ek és automaták kerülnek
+- a bejáratoknál fűtő berendezés lesz illetve kicsi váróterem
+- új, nagy, jól átlátható digitális képernyők amik színvakbarátok és vandálbiztosak
+- fejlesztett biztonsági berendezések és a peronokon kényelmes padok
+
+az állomáspgrogram eddig:
+Bőrcsöny (80% kész)
+Fitymádbodony (100% kész)
+Fitymád (50% kész)
+Kocsmadúr (90% kész)
+Kamka falu (40% kész)
+Bloktown (15% kész)
+Brétapzisó (100% kész)

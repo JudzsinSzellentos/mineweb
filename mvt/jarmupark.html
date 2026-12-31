@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Járműpark – MVT</title>
+    <meta name="description" content="Az MVT járműparkja: 935, 915, 449, 330 és 615 sorozatok, valamint a KiralyOIL Felnyársaló és Úttörő vonatok.">
+
+    <link rel="icon" href="media/mvt-tiny.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="media/mvt-tiny.jpg" alt="MVT logó" class="brand-mark">
+                <span>MVT<small>Minecity Vasúttársaság</small></span>
+            </a>
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#mvtNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mvtNav">
+                <ul class="navbar-nav gap-2 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">Áttekintés</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jaratok.html">Járatok</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 active" href="jarmupark.html">Járműpark</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="hirek.html">Hírek</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="../index.html">Minecity</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <header class="mb-5">
+            <h1 class="section-title h3">Járműpark</h1>
+            <hr class="section-rule">
+            <p class="section-sub mb-0">
+                Az MVT és a KiralyOIL Vasutak vonatai. A kocsik száma a szerelvény összeállítását mutatja.
+            </p>
+        </header>
+
+        <!-- MVT járművek -->
+        <section id="mvt-jarmuvek" class="mb-5">
+            <h2 class="section-title h4">MVT sorozatok</h2>
+            <hr class="section-rule">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">935</div>
+                                <span class="fleet-cars">6 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Emeletes motorvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-fill text-warning"></i> Intercity minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span></span><span></span><span></span><span></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                A hálózat legnagyobb kapacitású, legmagasabb kényelmet nyújtó szerelvénye.
+                                Jellemzően: <a href="jaratok.html">IC 1</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">915</div>
+                                <span class="fleet-cars">4 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Emeletes motorvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-fill text-warning"></i> Regionális minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span></span><span></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                Nagy kapacitású emeletes motorvonat a nagyobb forgalmú elővárosi viszonylatokra.
+                                Jellemzően: <a href="jaratok.html">S 4</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">449</div>
+                                <span class="fleet-cars">4 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Gyorsvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-fill text-warning"></i> Intercity minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span></span><span></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                Kényelmes, kevés megállót érintő gyorsvonat a hosszabb távokra.
+                                Jellemzően: <a href="jaratok.html">G 2</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">330</div>
+                                <span class="fleet-cars">2 + 1 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Motorvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-half text-warning"></i> Elővárosi / regionális minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span class="mid"></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                Két főkocsi és egy középső, apró kocsi. A flotta igáslova, a legtöbb elővárosi vonalon ez jár.
+                                Jellemzően: <a href="jaratok.html">S 3, S 5, S 6, S 7, S 8</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">615</div>
+                                <span class="fleet-cars">3 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Motorvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-fill text-warning"></i> Regionális minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                Nemrég felújított regionális motorvonat, frissen állt forgalomba.
+                                Jellemzően: <a href="jaratok.html">S 2</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KiralyOIL járművek -->
+        <section id="kiralyoil-jarmuvek" class="mb-5">
+            <h2 class="section-title h4">KiralyOIL járművek</h2>
+            <hr class="section-rule">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">Felnyársaló</div>
+                                <span class="fleet-cars">4 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Motorvonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-star-fill text-warning"></i> Intercity / regionális minőség</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span></span><span></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                A KiralyOIL Vasutak hosszabb távú járata.
+                                Jellemzően: <a href="jaratok.html#kiralyoil">KOIL 1</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="mvt-card">
+                        <div class="mvt-card-body d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="fleet-class">Úttörő</div>
+                                <span class="fleet-cars">2 kocsi</span>
+                            </div>
+                            <p class="route-title mt-2 mb-1">Felújított elővárosi vonat</p>
+                            <p class="route-meta mb-0"><i class="bi bi-arrow-repeat"></i> Volt MVT class 343</p>
+                            <div class="car-diagram" aria-hidden="true">
+                                <span class="motor"></span><span class="motor"></span>
+                            </div>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.88rem;">
+                                Az egykori MVT 343 sorozatból felújított, kétkocsis elővárosi vonat.
+                                Jellemzően: <a href="jaratok.html#kiralyoil">KOIL 2</a>.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Összegző táblázat -->
+        <section id="osszesito" class="mb-5">
+            <h2 class="section-title h4">Összesítés</h2>
+            <hr class="section-rule">
+
+            <div class="table-responsive mvt-card">
+                <table class="mvt-table">
+                    <thead>
+                        <tr>
+                            <th>Jármű</th>
+                            <th>Üzemeltető</th>
+                            <th>Kategória</th>
+                            <th>Kocsik</th>
+                            <th>Járat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>MVT class 935</strong></td><td>MVT</td><td>Intercity · emeletes</td><td>6</td><td>IC 1</td></tr>
+                        <tr><td><strong>MVT class 915</strong></td><td>MVT</td><td>Regionális · emeletes</td><td>4</td><td>S 4</td></tr>
+                        <tr><td><strong>MVT class 449</strong></td><td>MVT</td><td>Intercity · gyorsvonat</td><td>4</td><td>G 2</td></tr>
+                        <tr><td><strong>MVT class 330</strong></td><td>MVT</td><td>Elővárosi / regionális</td><td>2 + 1</td><td>S 3, S 5, S 6, S 7, S 8</td></tr>
+                        <tr><td><strong>MVT class 615</strong></td><td>MVT</td><td>Regionális</td><td>3</td><td>S 2</td></tr>
+                        <tr><td><strong>Felnyársaló</strong></td><td>KiralyOIL</td><td>Intercity / regionális</td><td>4</td><td>KOIL 1</td></tr>
+                        <tr><td><strong>Úttörő</strong></td><td>KiralyOIL</td><td>Felújított elővárosi</td><td>2</td><td>KOIL 2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 MVT – Minecity Vasúttársaság · <a href="../index.html">Minecity</a></span>
+            <span><a href="index.html#allomasprogram">Minecity Állomásprogram</a> · <a href="jaratok.html">Járatok</a></span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

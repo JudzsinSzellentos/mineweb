@@ -13,14 +13,16 @@ document.addEventListener('DOMContentLoaded', () => {
             // Ezen a ponton a 'text' egy string, ami a JSON fájl teljes tartalmát
             // tartalmazza, az eredeti sorrendben.
 
-            // 2. Kinyerjük a járatok kulcsait a helyes sorrendben egy reguláris kifejezéssel
-            // Ez megkeresi az összes olyan szövegrészt, ami idézőjelek között van,
-            // és egy kettőspont, majd egy nyitó kapcsos zárójel követ.
+            // 2. Kinyerjük a járatok kulcsait a helyes sorrendben egy reguláris kifejezéssel.
+            //    Ez minden "kulcs": { mintát megtalál, ezért a beágyazott "directions"
+            //    kulcsot ki kell szűrni – az nem járat, csak a menetrend tárolója.
             const regex = /"([^"]+)":\s*{/g;
             const orderedKeys = [];
             let match;
             while ((match = regex.exec(text)) !== null) {
-                orderedKeys.push(match[1]);
+                if (match[1] !== 'directions') {
+                    orderedKeys.push(match[1]);
+                }
             }
 
             // 3. Most, hogy megvan a helyes sorrend, a szöveget átalakítjuk
@@ -93,16 +95,3 @@ document.addEventListener('DOMContentLoaded', () => {
         menetrendContainer.appendChild(table);
     }
 });
-
-function autoDeleteByText(text) {
-  const observer = new MutationObserver(mutations => {
-    document.querySelectorAll("*").forEach(el => {
-      if (el.textContent.trim() === text) {
-        el.remove();
-      }
-    });
-  });
-  
-  observer.observe(document.body, { childList: true, subtree: true });
-}
-autoDeleteByText("directions");

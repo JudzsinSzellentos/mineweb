@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Járatok – MVT</title>
+    <meta name="description" content="Az MVT elővárosi, gyors- és intercity járatainak, valamint a KiralyOIL Vasutak vonatainak viszonylatai és megállói.">
+
+    <link rel="icon" href="media/mvt-tiny.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="media/mvt-tiny.jpg" alt="MVT logó" class="brand-mark">
+                <span>MVT<small>Minecity Vasúttársaság</small></span>
+            </a>
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#mvtNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mvtNav">
+                <ul class="navbar-nav gap-2 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">Áttekintés</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 active" href="jaratok.html">Járatok</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jarmupark.html">Járműpark</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="hirek.html">Hírek</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="../index.html">Minecity</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <header class="mb-5">
+            <h1 class="section-title h3">Vasútjáratok gyűjteménye</h1>
+            <hr class="section-rule">
+            <p class="section-sub mb-3">
+                Az MVT honállomásai <strong>Minecity-északi</strong> és <strong>Minecity-déli</strong>.
+                Az alábbi járatok a kiadott vonatok szerint közlekednek.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+                <span class="line-badge s">S</span>
+                <span class="line-badge g">G</span>
+                <span class="line-badge ic">IC</span>
+                <span class="line-badge koil">KOIL</span>
+                <span class="align-self-center text-muted" style="font-size:.85rem;">
+                    S = elővárosi / regionális &nbsp;·&nbsp; G = gyorsvonat &nbsp;·&nbsp;
+                    IC = intercity &nbsp;·&nbsp; KOIL = KiralyOIL Vasutak
+                </span>
+            </div>
+        </header>
+
+        <!-- MVT járatok -->
+        <section id="mvt" class="mb-5">
+            <h2 class="section-title h4">MVT járatok</h2>
+            <hr class="section-rule">
+
+            <div class="row g-4">
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 2</span>
+                            <div>
+                                <p class="route-title">Minecity-déli – Fitymád</p>
+                                <p class="route-meta">Honállomás: Minecity-déli · Jármű: MVT class 615</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Minecity-déli</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Bőrcsöny</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Fitymádbodony</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Fitymád</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 3</span>
+                            <div>
+                                <p class="route-title">Minecity-északi – Bogyómező</p>
+                                <p class="route-meta">Honállomás: Minecity-északi · Jármű: MVT class 330</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-Hannaváros</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Beronhegy (reptér)</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Bogyómező</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 4</span>
+                            <div>
+                                <p class="route-title">Minecity-déli – Újváros</p>
+                                <p class="route-meta">Honállomás: Minecity-déli · Jármű: MVT class 915</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Minecity-déli</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Újváros</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 5</span>
+                            <div>
+                                <p class="route-title">Minecity-északi – Bloktown</p>
+                                <p class="route-meta">Honállomás: Minecity-északi · Jármű: MVT class 330</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Kamka Falu</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Bloktown</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 6</span>
+                            <div>
+                                <p class="route-title">Minecity-északi – Brétapzisó</p>
+                                <p class="route-meta">Honállomás: Minecity-északi · Jármű: MVT class 330</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-Hannaváros</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Beronhegy (reptér)</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Brétapzisó</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 7</span>
+                            <div>
+                                <p class="route-title">Újváros – Fitymád</p>
+                                <p class="route-meta">Jármű: MVT class 330</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Újváros</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Kocsmadúr</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Fitymád</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge s">S 8</span>
+                            <div>
+                                <p class="route-title">Bloktown – Recskázópankix</p>
+                                <p class="route-meta">Jármű: MVT class 330</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Bloktown</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Kamka Falu</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Recskázópankix</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge g">G 2</span>
+                            <div>
+                                <p class="route-title">Újváros – Recskázópankix</p>
+                                <p class="route-meta">Gyorsvonat · Jármű: MVT class 449</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Újváros</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Kanosföld</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Recskázópankix</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge ic">IC 1</span>
+                            <div>
+                                <p class="route-title">Bloktown – Újváros</p>
+                                <p class="route-meta">Intercity · Jármű: MVT class 935</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Bloktown</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Újváros</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KiralyOIL -->
+        <section id="kiralyoil" class="mb-5">
+            <h2 class="section-title h4">KiralyOIL Vasutak</h2>
+            <hr class="section-rule">
+            <p class="section-sub">Honállomás: Recskázópankix. Partneri járatok az MVT hálózatán.</p>
+
+            <div class="row g-4">
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge koil">KOIL 1</span>
+                            <div>
+                                <p class="route-title">Recskázópankix – Minecity-déli</p>
+                                <p class="route-meta">Honállomás: Recskázópankix · Jármű: Felnyársaló</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Recskázópankix</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-északi</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Kanosföld</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Minecity-déli</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <article class="mvt-card">
+                        <div class="mvt-card-head">
+                            <span class="line-badge koil">KOIL 2</span>
+                            <div>
+                                <p class="route-title">Recskázópankix – Beronhegy (reptér)</p>
+                                <p class="route-meta">Honállomás: Recskázópankix · Jármű: Úttörő</p>
+                            </div>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="stop-list">
+                                <li class="terminal">Recskázópankix</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li>Minecity-Hannaváros</li>
+                                <li class="stop-arrow"><i class="bi bi-arrow-right"></i></li>
+                                <li class="terminal">Beronhegy (reptér)</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 MVT – Minecity Vasúttársaság · <a href="../index.html">Minecity</a></span>
+            <span><a href="index.html#allomasprogram">Minecity Állomásprogram</a> · <a href="jarmupark.html">Járműpark</a></span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

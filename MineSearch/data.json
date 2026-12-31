@@ -1,35 +1,42 @@
 [
   {
     "title": "S-mart",
-    "url": "/MineWideWeb/S-mart.com",
+    "url": "../MineWideWeb/S-mart.com/",
     "description": "Mindent egy helyen, ami a mindennapjaidhoz kell.",
     "category": "Bolt",
     "tags": ["Bolt", "Áruk", "Kávé", "smart"]
   },
   {
     "title": "Minecity Bank",
-    "url": "/bank/user",
+    "url": "../bank/user/",
     "description": "Minecity hivatalos bankja, ahol tudod kezelni a pénzed.",
     "category": "Pénzügy",
     "tags": ["Pénz", "bank", "Befektetés"]
   },
   {
     "title": "MKK",
-    "url": "/mkk",
-    "description": "Minecity Közlekedési Közppnt - Minecity és környéke megbízható közlekedési szolgáltatója",
+    "url": "../mkk/",
+    "description": "Minecity Közlekedési Központ - Minecity és környéke megbízható közlekedési szolgáltatója",
     "category": "Közösségi Közlekedés",
     "tags": ["Közlekedés", "Kormány", "Minecity"]
   },
   {
+    "title": "MVT",
+    "url": "../mvt/",
+    "description": "Minecity Vasúttársaság - járatok, járműpark és az Állomásprogram.",
+    "category": "Közösségi Közlekedés",
+    "tags": ["Vasút", "Vonat", "Közlekedés", "Minecity"]
+  },
+  {
     "title": "Katasztrófavédelem",
-    "url": "/katasztrofavedelem",
+    "url": "../katasztrofavedelem/",
     "description": "Minecity Katasztrófavédelmi honlapja.",
     "category": "Katasztrófavédelem",
     "tags": ["Katasztrófavédelem", "Kormány", "Minecity"]
   },
   {
     "title": "Lexikon",
-    "url": "/lexikon",
+    "url": "../lexikon/",
     "description": "Minecity legnagyobb nyílt tudástára.",
     "category": "Lexikon",
     "tags": ["Tudás", "Szabad", "Minecity"]

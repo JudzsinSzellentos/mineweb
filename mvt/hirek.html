@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hírek – MVT</title>
+    <meta name="description" content="Az MVT hírei: pályafelújítás Minecity-északi és Beronhegy között, új MVT class 615 az S 2 vonalon, és a Minecity Állomásprogram.">
+
+    <link rel="icon" href="media/mvt-tiny.jpg">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="media/mvt-tiny.jpg" alt="MVT logó" class="brand-mark">
+                <span>MVT<small>Minecity Vasúttársaság</small></span>
+            </a>
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#mvtNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mvtNav">
+                <ul class="navbar-nav gap-2 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">Áttekintés</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jaratok.html">Járatok</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jarmupark.html">Járműpark</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 active" href="hirek.html">Hírek</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="../index.html">Minecity</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <header class="mb-5">
+            <h1 class="section-title h3">Hírek</h1>
+            <hr class="section-rule">
+            <p class="section-sub mb-0">
+                Fejlesztések, járművek és állomások – az MVT legfrissebb hírei egy helyen.
+            </p>
+        </header>
+
+        <div class="row">
+            <div class="col-12 col-lg-9">
+
+                <!-- Kiemelt hír -->
+                <article class="news-lead" id="felujitas">
+                    <div class="news-eyebrow">
+                        <span class="news-tag is-lead">Kiemelt</span>
+                        <span>Pályafelújítás</span>
+                    </div>
+                    <h2 class="news-headline">Átfogó felújítások fejeződtek be Minecity-északi és Beronhegy között</h2>
+                    <p class="news-standfirst">
+                        A szakasz teljes pályafelújításon és korszerűsítésen esett át. Az eredmény stabilabb,
+                        gyorsabb és kiszámíthatóbb közlekedés a reptéri kapcsolatot is érintő elővárosi és
+                        regionális járatokon.
+                    </p>
+                    <div class="news-body">
+                        <p>
+                            A munkálatok a teljes érintett vonalszakaszra kiterjedtek. Megújult a vágányzat,
+                            korszerűbb lett a biztonsági berendezés, és rendezettebbé váltak a peronok. A
+                            felújítás célja nem csupán a látványosabb környezet volt: a felújított pályán a
+                            szerelvények kevesebb lassújel mellett, egyenletesebb sebességgel közlekedhetnek,
+                            ami rövidebb és ami legalább ennyire fontos, kiszámíthatóbb menetidőt jelent.
+                        </p>
+                        <p>
+                            A fejlesztés legnagyobb nyertesei az <strong>S 3</strong> és az
+                            <strong>S 6</strong> járatok, amelyek Minecity-Hannavároson és a
+                            <strong>Beronhegy (reptér)</strong> megállón át vezetnek. A reptéri kapcsolat
+                            különösen érzékeny a pontosságra, ezért itt a stabil menetrend hosszú távon is
+                            érezhető javulást hoz az utasoknak.
+                        </p>
+                        <p>
+                            A szakasz átadásával a felújítási program nem zárul le: a karbantartási ütemterv
+                            szerint a többi vonalon is folytatódnak a kisebb pályakorszerűsítések, hogy a
+                            hálózat egésze fokozatosan a megújult színvonalra kerüljön.
+                        </p>
+                    </div>
+                    <p class="news-meta">Érintett járatok: S 3, S 6 · Kapcsolódó: Beronhegy (reptér)</p>
+                </article>
+
+                <!-- Új jármű -->
+                <article class="news-article" id="615">
+                    <div class="news-eyebrow">
+                        <span class="news-tag">Járműpark</span>
+                        <span>S 2 vonal</span>
+                    </div>
+                    <h2 class="news-headline">Frissen felújított MVT class 615 állt forgalomba az S 2 vonalon</h2>
+                    <p class="news-standfirst">
+                        A Minecity-déli – Bőrcsöny – Fitymádbodony – Fitymád viszonylatra új, felújított
+                        háromkocsis regionális motorvonat érkezett.
+                    </p>
+                    <div class="news-body">
+                        <p>
+                            Az <strong>MVT class 615</strong> egy háromkocsis, regionális minőségű motorvonat,
+                            amely nemrég esett át teljes felújításon, és mostantól az <strong>S 2</strong>
+                            járat utasait szolgálja. A felújításnak köszönhetően a szerelvény mind a kényelem,
+                            mind a megbízhatóság terén közelebb került a hálózat fiatalabb tagjaihoz.
+                        </p>
+                        <p>
+                            Az S 2 vonal a város déli kapuját köti össze Bőrcsönyön és Fitymádbodonyn át
+                            Fitymáddal. A járat eddig is a régió egyik legforgalmasabb elővárosi vonala volt,
+                            így a felújított szerelvény beállítása közvetlenül érezhető javulást hoz a
+                            mindennapi ingázóknak.
+                        </p>
+                        <p>
+                            A jármű műszaki adatai és a flotta többi tagja a
+                            <a href="jarmupark.html">Járműpark</a> oldalon, a teljes viszonylat pedig a
+                            <a href="jaratok.html">Járatok</a> között érhető el.
+                        </p>
+                    </div>
+                    <p class="news-meta">Jármű: MVT class 615 · Járat: S 2</p>
+                </article>
+
+                <!-- Állomásprogram -->
+                <article class="news-article" id="allomasprogram">
+                    <div class="news-eyebrow">
+                        <span class="news-tag">Állomásprogram</span>
+                        <span>Fejlesztés</span>
+                    </div>
+                    <h2 class="news-headline">Elindult a „Minecity Állomásprogram”</h2>
+                    <p class="news-standfirst">
+                        A kisebb települések egyedülálló állomásain komfortosabb, biztonságosabb és
+                        átláthatóbb környezet épül – a peronoktól a várótermekig.
+                    </p>
+                    <div class="news-body">
+                        <p>
+                            A program célja, hogy a hálózat kisebb, gyakran mostohább körülmények között
+                            működő állomásai is felzárkózzanak a nagyobb csomópontok színvonalához. Az
+                            állomásokon az alábbi fejlesztések készülnek el:
+                        </p>
+                        <ul>
+                            <li>Új esőfedők a peronok fölé</li>
+                            <li>ATM-ek és automaták az önkiszolgáló ügyintézéshez</li>
+                            <li>Fűtött bejárat és kicsi váróterem a hidegebb napokra</li>
+                            <li>Nagy, jól átlátható digitális képernyők – színvakbarát és vandálbiztos kivitelben</li>
+                            <li>Fejlesztett biztonsági berendezések</li>
+                            <li>Kényelmes padok a peronokon</li>
+                        </ul>
+
+                        <p class="mb-3"><strong>Haladás állomásonként:</strong></p>
+
+                        <div class="station-row">
+                            <div class="station-name">Bőrcsöny</div>
+                            <div class="station-bar"><span class="almost" style="width: 80%;"></span></div>
+                            <div class="station-pct">80%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Fitymádbodony</div>
+                            <div class="station-bar"><span class="done" style="width: 100%;"></span></div>
+                            <div class="station-pct">100%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Fitymád</div>
+                            <div class="station-bar"><span class="mid" style="width: 50%;"></span></div>
+                            <div class="station-pct">50%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Kocsmadúr</div>
+                            <div class="station-bar"><span class="almost" style="width: 90%;"></span></div>
+                            <div class="station-pct">90%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Kamka falu</div>
+                            <div class="station-bar"><span class="low" style="width: 40%;"></span></div>
+                            <div class="station-pct">40%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Bloktown</div>
+                            <div class="station-bar"><span class="low" style="width: 15%;"></span></div>
+                            <div class="station-pct">15%</div>
+                        </div>
+                        <div class="station-row">
+                            <div class="station-name">Brétapzisó</div>
+                            <div class="station-bar"><span class="done" style="width: 100%;"></span></div>
+                            <div class="station-pct">100%</div>
+                        </div>
+
+                        <p class="mt-3 mb-0">
+                            Fitymádbodony és Brétapzisó már teljesen elkészült, Kocsmadúr és Bőrcsöny pedig a
+                            hajrában van. A lista a fejlesztések előrehaladtával folyamatosan frissül.
+                        </p>
+                    </div>
+                    <p class="news-meta">Érintett állomások: 7 · Állapot: folyamatban</p>
+                </article>
+
+                <p class="news-related">
+                    Kapcsolódó oldalak:
+                    <a href="jaratok.html">Járatok</a> ·
+                    <a href="jarmupark.html">Járműpark</a> ·
+                    <a href="index.html#allomasprogram">Állomásprogram áttekintése</a>
+                </p>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 MVT – Minecity Vasúttársaság · <a href="../index.html">Minecity</a></span>
+            <span><a href="jaratok.html">Járatok</a> · <a href="jarmupark.html">Járműpark</a></span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

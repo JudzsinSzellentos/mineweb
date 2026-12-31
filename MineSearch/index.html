@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MineSearch</title>
+    <meta name="description" content="MineSearch – Minecity oldalainak keresője.">
     <style>
-        /* SearX Inspirálta Minimalista Design */
+        /* SearX / Google inspirálta minimalista design */
         :root {
             --bg-color: #f8f9fa;
             --text-color: #212529;
@@ -14,6 +15,8 @@
             --input-border: #dfe1e5;
             --shadow: 0 1px 6px rgba(32,33,36,0.28);
         }
+
+        * { box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -29,7 +32,7 @@
             padding: 20px;
         }
 
-        /* Logo stílus */
+        /* Logo */
         .header {
             text-align: center;
             margin-top: 50px;
@@ -43,35 +46,65 @@
             letter-spacing: -2px;
         }
 
-        .header h1 span {
-            color: #4285f4; /* Egy kis kék szín a "Mine"-nak */
-        }
+        .header h1 span { color: #4285f4; }
 
         /* Keresősáv */
         .search-box-wrapper {
             position: relative;
-            margin-bottom: 40px;
+            margin-bottom: 12px;
+        }
+
+        .search-box-wrapper .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: #9aa0a6;
+            pointer-events: none;
         }
 
         #search-input {
             width: 100%;
-            padding: 14px 25px;
+            padding: 14px 60px 14px 52px;
             font-size: 16px;
+            font-family: inherit;
             border: 1px solid var(--input-border);
             border-radius: 24px;
             outline: none;
-            box-sizing: border-box;
             transition: box-shadow 0.2s;
         }
 
-        #search-input:focus {
-            box-shadow: var(--shadow);
+        #search-input:focus { box-shadow: var(--shadow); }
+
+        .clear-btn {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            font-size: 18px;
+            line-height: 1;
+            color: #9aa0a6;
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+        }
+
+        .clear-btn:hover { color: #5f6368; }
+
+        /* Találati statisztika */
+        .result-stats {
+            font-size: 13px;
+            color: #70757a;
+            margin: 18px 0 4px;
+            min-height: 1em;
         }
 
         /* Találatok listája */
-        #results {
-            margin-top: 20px;
-        }
+        #results { margin-top: 20px; }
 
         .result-item {
             margin-bottom: 30px;
@@ -88,35 +121,106 @@
             display: block;
         }
 
+        .result-item .crumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .result-item .url {
+            color: var(--url-color);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .result-item .cat {
+            flex: 0 0 auto;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #5f6368;
+            border: 1px solid #dadce0;
+            border-radius: 10px;
+            padding: 1px 8px;
+        }
+
         .result-item .title {
             color: var(--link-color);
             font-size: 19px;
             margin-bottom: 3px;
         }
 
-        .result-item .title:hover {
-            text-decoration: underline;
-        }
-
-        .result-item .url {
-            color: var(--url-color);
-            font-size: 14px;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .result-item .title:hover { text-decoration: underline; }
 
         .result-item .desc {
             font-size: 14px;
-            line-height: 1.5;
+            line-height: 1.55;
             color: #4d5156;
+        }
+
+        .result-item mark {
+            background: #fff3b0;
+            color: inherit;
+            padding: 0 1px;
+            border-radius: 2px;
+        }
+
+        .tag-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .tag-chips .tag-chip {
+            font-size: 11px;
+            color: #5f6368;
+            background: #f1f3f4;
+            border-radius: 10px;
+            padding: 2px 9px;
         }
 
         .no-results {
             text-align: center;
             color: #70757a;
-            margin-top: 50px;
+            margin-top: 40px;
+        }
+
+        .no-results strong { color: #3c4043; }
+
+        /* Kezdő / üres állapot */
+        .empty-state {
+            margin-top: 30px;
+            text-align: center;
+            color: #70757a;
+            font-size: 14px;
+        }
+
+        .index-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+
+        .index-chips a {
+            text-decoration: none;
+            color: #3c4043;
+            background: #fff;
+            border: 1px solid var(--input-border);
+            border-radius: 16px;
+            padding: 6px 14px;
+            font-size: 13px;
+            transition: box-shadow 0.15s, border-color 0.15s;
+        }
+
+        .index-chips a:hover {
+            border-color: #dadce0;
+            box-shadow: 0 1px 6px rgba(32,33,36,0.15);
         }
     </style>
 </head>
@@ -128,70 +232,282 @@
     </div>
 
     <div class="search-box-wrapper">
-        <input type="text" id="search-input" placeholder="Keress a tartalmak között..." autocomplete="off">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Keress Minecity oldalai között…" autocomplete="off" spellcheck="false" aria-label="Keresés">
+        <button class="clear-btn" id="clear-btn" type="button" aria-label="Keresés törlése">✕</button>
     </div>
 
-    <div id="results">
-        <!-- Itt jelennek meg a találatok -->
-    </div>
+    <div class="result-stats" id="result-stats" role="status" aria-live="polite"></div>
+    <div id="results"></div>
+    <div class="empty-state" id="empty-state"></div>
 </div>
 
 <script>
     let database = [];
 
-    // JSON betöltése külső fájlból
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const statsDiv = document.getElementById('result-stats');
+    const emptyState = document.getElementById('empty-state');
+
+    /* --- Szöveg-normalizálás -------------------------------------------------
+       Ékezetfüggetlen kereséshez. A leképezés karakterenként 1:1, így a
+       normalizált szövegben talált pozíciók az eredetire is érvényesek
+       (ez kell a kiemeléshez). */
+    const FOLD = {
+        'á':'a','à':'a','â':'a','ä':'a','ã':'a','å':'a',
+        'é':'e','è':'e','ê':'e','ë':'e',
+        'í':'i','ì':'i','î':'i','ï':'i',
+        'ó':'o','ò':'o','ô':'o','õ':'o','ö':'o','ő':'o',
+        'ú':'u','ù':'u','û':'u','ü':'u','ű':'u',
+        'ç':'c','ñ':'n','ý':'y','ÿ':'y',
+        'š':'s','ž':'z','č':'c','ř':'r','ď':'d','ť':'t','ň':'n','ľ':'l','ĺ':'l','ŕ':'r'
+    };
+
+    function normalize(str) {
+        return String(str).toLowerCase().replace(/[^\u0000-\u007F]/g, ch => FOLD[ch] || ch);
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    /* A találatokat <mark>-kal jelöli, a nyers adatot escape-eli. */
+    function highlight(text, tokens) {
+        const source = String(text);
+        const norm = normalize(source);
+        const ranges = [];
+
+        tokens.forEach(token => {
+            if (!token) return;
+            let from = norm.indexOf(token);
+            while (from !== -1) {
+                ranges.push([from, from + token.length]);
+                from = norm.indexOf(token, from + 1);
+            }
+        });
+
+        if (ranges.length === 0) return escapeHtml(source);
+
+        ranges.sort((a, b) => a[0] - b[0]);
+        const merged = [];
+        ranges.forEach(range => {
+            const last = merged[merged.length - 1];
+            if (last && range[0] <= last[1]) {
+                last[1] = Math.max(last[1], range[1]);
+            } else {
+                merged.push([range[0], range[1]]);
+            }
+        });
+
+        let html = '';
+        let cursor = 0;
+        merged.forEach(([start, end]) => {
+            html += escapeHtml(source.slice(cursor, start));
+            html += '<mark>' + escapeHtml(source.slice(start, end)) + '</mark>';
+            cursor = end;
+        });
+        html += escapeHtml(source.slice(cursor));
+        return html;
+    }
+
+    /* --- Relevancia-pontozás -------------------------------------------------
+       Minél korábbi / minél fontosabb mezőben találat, annál több pont.
+       Minden keresőszónak illeszkednie kell valahol (ÉS kapcsolat). */
+    function scoreItem(item, tokens, rawQuery) {
+        const title = normalize(item.title || '');
+        const titleWords = title.split(/\s+/);
+        const desc = normalize(item.description || '');
+        const category = normalize(item.category || '');
+        const tags = (item.tags || []).map(normalize);
+
+        let score = 0;
+
+        for (const token of tokens) {
+            let best = 0;
+
+            if (title === token) best = 120;
+            else if (titleWords.includes(token)) best = 90;
+            else if (titleWords.some(word => word.startsWith(token))) best = 65;
+            else if (title.includes(token)) best = 45;
+
+            if (tags.includes(token)) best = Math.max(best, 55);
+            else if (tags.some(tag => tag.startsWith(token))) best = Math.max(best, 38);
+            else if (tags.some(tag => tag.includes(token))) best = Math.max(best, 22);
+
+            if (category.split(/\s+/).includes(token)) best = Math.max(best, 34);
+            else if (category.includes(token)) best = Math.max(best, 26);
+
+            if (desc.includes(token)) best = Math.max(best, 16);
+
+            if (best === 0) return 0; // nem illeszkedik minden szó -> kizárva
+            score += best;
+        }
+
+        // Kifejezés-egyezés bónusz (több szavas keresésnél)
+        const phrase = normalize(rawQuery).trim();
+        if (tokens.length > 1 && phrase && title.includes(phrase)) score += 60;
+
+        return score;
+    }
+
+    function displayUrl(url) {
+        return String(url).replace(/^\.\.\//, '/').replace(/\/$/, '');
+    }
+
+    function catBadge(item, tokens) {
+        return item.category
+            ? `<span class="cat">${highlight(item.category, tokens)}</span>`
+            : '';
+    }
+
+    /* A találatot adó címkék – így akkor is látszik, miért került elő az oldal,
+       ha a szó a leírásban nem szerepel. */
+    function matchedTags(item, tokens) {
+        return (item.tags || []).filter(tag =>
+            tokens.some(token => token && normalize(tag).includes(token)));
+    }
+
+    function tagChips(item, tokens) {
+        const tags = matchedTags(item, tokens);
+        if (tags.length === 0) return '';
+        return `<div class="tag-chips">` +
+            tags.map(tag => `<span class="tag-chip">${highlight(tag, tokens)}</span>`).join('') +
+            `</div>`;
+    }
+
+    /* --- Megjelenítés ------------------------------------------------------- */
+
+    function renderResults(matches, rawQuery, tokens, elapsedMs) {
+        emptyState.innerHTML = '';
+
+        if (matches.length === 0) {
+            statsDiv.textContent = '';
+            const suggestions = database
+                .slice(0, 6)
+                .map(item => `<a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>`)
+                .join('');
+            resultsDiv.innerHTML = `
+                <p class="no-results">
+                    Nincs találat a(z) <strong>„${escapeHtml(rawQuery)}”</strong> kifejezésre.<br>
+                    <span style="font-size:13px;">Próbáld ezeket az oldalakat:</span>
+                </p>
+                <div class="index-chips">${suggestions}</div>`;
+            return;
+        }
+
+        statsDiv.textContent =
+            `${matches.length} találat (${elapsedMs.toFixed(1)} ms) – rendezve relevancia szerint`;
+
+        resultsDiv.innerHTML = matches.map(({ item, score }) => `
+            <div class="result-item">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                    <div class="crumb">
+                        <span class="url">${escapeHtml(displayUrl(item.url))}</span>
+                        ${catBadge(item, tokens)}
+                    </div>
+                    <div class="title">${highlight(item.title, tokens)}</div>
+                </a>
+                <div class="desc">${highlight(item.description || '', tokens)}</div>
+                ${tagChips(item, tokens)}
+            </div>
+        `).join('');
+    }
+
+    function renderEmptyState() {
+        resultsDiv.innerHTML = '';
+        statsDiv.textContent = '';
+        const chips = database
+            .map(item => `<a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a>`)
+            .join('');
+        emptyState.innerHTML = `
+            ${database.length} oldal indexelve.<br>
+            <span style="font-size:13px;">Kezdj el gépelni, vagy ugorj egy oldalra:</span>
+            <div class="index-chips">${chips}</div>`;
+    }
+
+    /* --- Keresés ------------------------------------------------------------ */
+
+    function performSearch(query) {
+        const rawQuery = query.trim();
+
+        if (rawQuery.length === 0) {
+            clearBtn.style.display = 'none';
+            renderEmptyState();
+            return;
+        }
+
+        clearBtn.style.display = 'block';
+
+        const tokens = normalize(rawQuery).split(/\s+/).filter(Boolean);
+
+        const started = performance.now();
+        const matches = database
+            .map(item => ({ item, score: scoreItem(item, tokens, rawQuery) }))
+            .filter(match => match.score > 0)
+            .sort((a, b) =>
+                b.score - a.score ||
+                a.item.title.localeCompare(b.item.title, 'hu'));
+        const elapsed = performance.now() - started;
+
+        renderResults(matches, rawQuery, tokens, elapsed);
+    }
+
+    /* --- Adatok betöltése --------------------------------------------------- */
+
     async function loadDatabase() {
         try {
             const response = await fetch('data.json');
             database = await response.json();
-            console.log("Adatbázis betöltve.");
+            renderEmptyState();
+            searchInput.focus();
         } catch (error) {
-            console.error("Hiba a JSON betöltésekor:", error);
-            document.getElementById('results').innerHTML = '<p class="no-results">Hiba történt az adatok betöltésekor.</p>';
+            console.error('Hiba a JSON betöltésekor:', error);
+            statsDiv.textContent = '';
+            resultsDiv.innerHTML =
+                '<p class="no-results">Hiba történt az adatok betöltésekor.</p>';
         }
     }
 
-    const searchInput = document.getElementById('search-input');
-    const resultsDiv = document.getElementById('results');
+    /* --- Események ---------------------------------------------------------- */
 
-    function performSearch(query) {
-        resultsDiv.innerHTML = '';
-        const term = query.toLowerCase().trim();
-
-        if (term.length < 1) return;
-
-        const filtered = database.filter(item => {
-            return (
-                item.title.toLowerCase().includes(term) ||
-                item.description.toLowerCase().includes(term) ||
-                (item.tags && item.tags.some(tag => tag.toLowerCase().includes(term)))
-            );
-        });
-
-        if (filtered.length > 0) {
-            filtered.forEach(item => {
-                const itemHtml = `
-                    <div class="result-item">
-                        <a href="${item.url}" target="_blank">
-                            <div class="url">${item.url}</div>
-                            <div class="title">${item.title}</div>
-                        </a>
-                        <div class="desc">${item.description}</div>
-                    </div>
-                `;
-                resultsDiv.insertAdjacentHTML('beforeend', itemHtml);
-            });
-        } else {
-            resultsDiv.innerHTML = '<p class="no-results">Nincs találat erre a kifejezésre.</p>';
-        }
-    }
-
-    // Eseményfigyelő a gépeléshez
-    searchInput.addEventListener('input', (e) => {
-        performSearch(e.target.value);
+    let debounceTimer = null;
+    searchInput.addEventListener('input', event => {
+        const value = event.target.value;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => performSearch(value), 90);
     });
 
-    // Indításkor betöltjük az adatokat
+    searchInput.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            searchInput.value = '';
+            performSearch('');
+            searchInput.focus();
+        }
+    });
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        performSearch('');
+        searchInput.focus();
+    });
+
+    // "/" gyorsgomb a keresőmezőre ugráshoz
+    document.addEventListener('keydown', event => {
+        if (event.key === '/' && document.activeElement !== searchInput) {
+            event.preventDefault();
+            searchInput.focus();
+        }
+    });
+
     loadDatabase();
 </script>
 

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVT – Minecity Vasúttársaság</title>
+    <meta name="description" content="Az MVT (Minecity Vasúttársaság) hivatalos oldala: járatok, járműpark, hírek és az Állomásprogram.">
+
+    <link rel="icon" href="media/mvt-tiny.jpg">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- MVT közös stílus -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="navbar navbar-expand-lg sticky-top px-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="media/mvt-tiny.jpg" alt="MVT logó" class="brand-mark">
+                <span>MVT<small>Minecity Vasúttársaság</small></span>
+            </a>
+            <button class="navbar-toggler rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#mvtNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mvtNav">
+                <ul class="navbar-nav gap-2 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link px-3 active" href="index.html">Áttekintés</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jaratok.html">Járatok</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="jarmupark.html">Járműpark</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="hirek.html">Hírek</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="../index.html">Minecity</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="mvt-hero">
+        <div class="mvt-hero-content container">
+            <div class="mvt-hero-eyebrow">Minecity Vasúttársaság</div>
+            <h1>Megbízható vasút Minecity minden szegletébe.</h1>
+            <p>Elővárosi, regionális és intercity járatok, folyamatosan fejlődő járműparkkal és
+               országos szintű állomásfejlesztési programmal.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="jaratok.html" class="btn btn-light rounded-0 px-4">
+                    <i class="bi bi-signpost-split me-1"></i> Járatok
+                </a>
+                <a href="jarmupark.html" class="btn btn-outline-light rounded-0 px-4">
+                    <i class="bi bi-train-front me-1"></i> Járműpark
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container py-5">
+
+        <!-- Gyors elérés csempék -->
+        <section id="attekintes" class="mb-5">
+            <h2 class="section-title h4">Rólunk röviden</h2>
+            <hr class="section-rule">
+            <p class="section-sub">
+                Az MVT üzemelteti Minecity elővárosi és távolsági vasúti hálózatát, a Minecity-északi és
+                Minecity-déli honállomásokról kiindulva. Emellett partneri kapcsolatban áll a
+                KiralyOIL Vasutakkal, amelyek saját járatokat közlekedtetnek Recskázópankix bázisról.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a href="jaratok.html" class="metro-tile tile-blue shadow-sm">
+                        <i class="bi bi-signpost-split"></i>
+                        <div>
+                            <h3>Járatok</h3>
+                            <p>Elővárosi (S), gyors- (G) és intercity (IC) járatok menetvonalai.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a href="jarmupark.html" class="metro-tile tile-teal shadow-sm">
+                        <i class="bi bi-train-front"></i>
+                        <div>
+                            <h3>Járműpark</h3>
+                            <p>935, 915, 449, 330 és 615 sorozatok, valamint a KiralyOIL vonatok.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a href="#allomasprogram" class="metro-tile tile-green shadow-sm">
+                        <i class="bi bi-buildings"></i>
+                        <div>
+                            <h3>Állomásprogram</h3>
+                            <p>Esőfedők, automaták, digitális kijelzők és biztonság a kisebb állomásokon.</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <a href="#hirek" class="metro-tile tile-red shadow-sm">
+                        <i class="bi bi-newspaper"></i>
+                        <div>
+                            <h3>Hírek</h3>
+                            <p>Felújítások, új járművek és a legfrissebb fejlesztések egy helyen.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hírek -->
+        <section id="hirek" class="mb-5">
+            <h2 class="section-title h4">Hírek</h2>
+            <hr class="section-rule">
+
+            <!-- Kiemelt hír -->
+            <article class="news-lead">
+                <div class="news-eyebrow">
+                    <span class="news-tag is-lead">Kiemelt</span>
+                    <span>Pályafelújítás</span>
+                </div>
+                <h3 class="news-headline">
+                    <a href="hirek.html#felujitas">Átfogó felújítások fejeződtek be Minecity-északi és Beronhegy között</a>
+                </h3>
+                <p class="news-standfirst">
+                    A szakasz teljes pályafelújításon és korszerűsítésen esett át. Az eredmény stabilabb,
+                    gyorsabb és kiszámíthatóbb közlekedés a reptéri kapcsolatot is érintő elővárosi és
+                    regionális járatokon.
+                </p>
+                <div class="news-body">
+                    <p>
+                        A munkálatok a teljes érintett vonalszakaszra kiterjedtek: megújult a vágányzat,
+                        korszerűbb lett a biztonsági berendezés, és rendezettebbé váltak a peronok. A
+                        felújítás legnagyobb nyertesei az <strong>S 3</strong> és <strong>S 6</strong>
+                        járatok, amelyek Minecity-Hannavároson és a repteren át vezetnek.
+                    </p>
+                </div>
+                <p class="news-meta">Érintett járatok: S 3, S 6 · Kapcsolódó: Beronhegy (reptér)</p>
+            </article>
+
+            <!-- További hírek -->
+            <div class="news-list">
+
+                <article class="news-teaser">
+                    <div class="news-eyebrow">
+                        <span class="news-tag">Járműpark</span>
+                        <span>S 2 vonal</span>
+                    </div>
+                    <h3 class="news-headline">
+                        <a href="hirek.html#615">Frissen felújított MVT class 615 állt forgalomba az S 2 vonalon</a>
+                    </h3>
+                    <p class="news-standfirst">
+                        A Minecity-déli – Bőrcsöny – Fitymádbodony – Fitymád viszonylatra új, felújított
+                        háromkocsis regionális motorvonat érkezett, ami mind a kényelmet, mind a
+                        megbízhatóságot javítja a vonalon.
+                    </p>
+                    <a href="hirek.html#615" class="news-more">Tovább olvasom <i class="bi bi-arrow-right"></i></a>
+                </article>
+
+                <article class="news-teaser">
+                    <div class="news-eyebrow">
+                        <span class="news-tag">Állomásprogram</span>
+                        <span>Fejlesztés</span>
+                    </div>
+                    <h3 class="news-headline">
+                        <a href="hirek.html#allomasprogram">Elindult a „Minecity Állomásprogram”</a>
+                    </h3>
+                    <p class="news-standfirst">
+                        Esőfedők, ATM-ek, fűtött váróterek és színvakbarát digitális kijelzők érkeznek a
+                        kisebb települések egyedülálló állomásaira. Az eddigi haladást lentebb, állomásonként
+                        is megnézheted.
+                    </p>
+                    <a href="hirek.html#allomasprogram" class="news-more">Tovább olvasom <i class="bi bi-arrow-right"></i></a>
+                </article>
+
+            </div>
+
+            <p class="mt-4 mb-0">
+                <a href="hirek.html" class="news-more">Összes hír <i class="bi bi-arrow-right"></i></a>
+            </p>
+        </section>
+
+        <!-- Állomásprogram -->
+        <section id="allomasprogram" class="mb-5">
+            <h2 class="section-title h4">Minecity Állomásprogram</h2>
+            <hr class="section-rule">
+            <p class="section-sub">
+                A program keretében a kisebb települések egyedülálló állomásainál az alábbi fejlesztések készülnek el:
+            </p>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-5">
+                    <div class="mvt-card">
+                        <div class="mvt-card-head">
+                            <i class="bi bi-list-check fs-5" style="color: var(--mvt-red);"></i>
+                            <h3 class="h6 mb-0">Fejlesztések</h3>
+                        </div>
+                        <div class="mvt-card-body">
+                            <ul class="mb-0 ps-3" style="font-size:.92rem; line-height:1.9;">
+                                <li>Új esőfedők</li>
+                                <li>ATM-ek és automaták</li>
+                                <li>Fűtött bejárat és kicsi váróterem</li>
+                                <li>Nagy, jól átlátható digitális képernyők – színvakbarát és vandálbiztos kivitelben</li>
+                                <li>Fejlesztett biztonsági berendezések</li>
+                                <li>Kényelmes padok a peronokon</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <div class="mvt-card">
+                        <div class="mvt-card-head">
+                            <i class="bi bi-graph-up-arrow fs-5" style="color: var(--mvt-red);"></i>
+                            <h3 class="h6 mb-0">Haladás állomásonként</h3>
+                        </div>
+                        <div class="mvt-card-body">
+
+                            <div class="station-row">
+                                <div class="station-name">Bőrcsöny</div>
+                                <div class="station-bar"><span class="almost" style="width: 80%;"></span></div>
+                                <div class="station-pct">80%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Fitymádbodony</div>
+                                <div class="station-bar"><span class="done" style="width: 100%;"></span></div>
+                                <div class="station-pct">100%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Fitymád</div>
+                                <div class="station-bar"><span class="mid" style="width: 50%;"></span></div>
+                                <div class="station-pct">50%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Kocsmadúr</div>
+                                <div class="station-bar"><span class="almost" style="width: 90%;"></span></div>
+                                <div class="station-pct">90%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Kamka falu</div>
+                                <div class="station-bar"><span class="low" style="width: 40%;"></span></div>
+                                <div class="station-pct">40%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Bloktown</div>
+                                <div class="station-bar"><span class="low" style="width: 15%;"></span></div>
+                                <div class="station-pct">15%</div>
+                            </div>
+
+                            <div class="station-row">
+                                <div class="station-name">Brétapzisó</div>
+                                <div class="station-bar"><span class="done" style="width: 100%;"></span></div>
+                                <div class="station-pct">100%</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Járat áttekintés -->
+        <section id="jarat-attekintes" class="mb-5">
+            <h2 class="section-title h4">Járatok áttekintése</h2>
+            <hr class="section-rule">
+            <p class="section-sub">A teljes vonalhálózatot és a megállókat a <a href="jaratok.html">Járatok</a> oldalon találod.</p>
+
+            <div class="table-responsive mvt-card">
+                <table class="mvt-table">
+                    <thead>
+                        <tr>
+                            <th>Járat</th>
+                            <th>Viszonylat</th>
+                            <th>Jármű</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>S 2</strong></td><td>Minecity-déli – Bőrcsöny – Fitymádbodony – Fitymád</td><td>615</td></tr>
+                        <tr><td><strong>S 3</strong></td><td>Minecity-északi – Minecity-Hannaváros – Beronhegy (reptér) – Bogyómező</td><td>330</td></tr>
+                        <tr><td><strong>IC 1</strong></td><td>Bloktown – Minecity-északi – Újváros</td><td>935</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="site-footer">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>© 2026 MVT – Minecity Vasúttársaság · <a href="../index.html">Minecity</a></span>
+            <span>Partner: KiralyOIL Vasutak · <a href="jaratok.html#kiralyoil">KOIL járatok</a></span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
